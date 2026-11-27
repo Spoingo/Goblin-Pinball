@@ -3,19 +3,22 @@ extends AnimatableBody2D
 
 @onready var pinball_y_location = get_parent().get_parent().pinball_y_location
 
+
 var speed = 75
 
 var dir = Vector2.ZERO
 var x_dir_flip = false
 var y_dir_flip =  false
 
-var stopped
+var stopped = false
 
 var dead = false
 
 var spawn_position
 
 var spawning = true
+
+var on_fire = false
 
 func _process(delta: float) -> void:
 	if !dead:
@@ -30,12 +33,11 @@ func _physics_process(delta: float) -> void:
 		dir = global_position.direction_to(spawn_position)
 		if round(global_position) == spawn_position:
 			spawning = false
-			stopped = true
-			$MoveTimer.start(5)
+			_on_move_timer_timeout()
 		if !dead:
-			global_position += speed*dir*delta
+			global_position += (speed*2)*dir*delta
 	elif !stopped and !dead:
-		if global_position.x+50 >= get_window().size.x or global_position.x-50 <= 0:
+		if global_position.x+410 >= get_window().size.x or global_position.x-50 <= 0:
 			if !x_dir_flip:
 				x_dir_flip = true
 				dir.x *= -1
@@ -59,7 +61,9 @@ func die():
 	$CollisionShape2D.set_deferred("disabled",true)
 	$AnimatedSprite2D.visible = false
 	$Sprite2D.visible = true
-	get_parent().get_parent().enemy_count -= 1
+	if $AnimatedSprite2D.animation != "burn_death":
+		get_parent().get_parent().enemy_count -= 1
+		get_parent().get_parent().dead_goblin("Peon")
 
 func wipe():
 	var tween = create_tween()
@@ -73,7 +77,12 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 
 func _on_move_timer_timeout() -> void:
-	if stopped:
+	if on_fire:
+		stopped = false
+		dir = Vector2.RIGHT.rotated(randf()*TAU)
+		$AnimatedSprite2D.play("default")
+		$MoveTimer.start(randf_range(0.5,1.5))
+	elif stopped:
 		stopped = false
 		dir = Vector2.RIGHT.rotated(randf()*TAU)
 		
@@ -91,4 +100,17 @@ func _on_despawn_timeout() -> void:
 
 
 func ignite():
-	pass
+	$FireTimer.start(randf_range(3.0,5.0))
+	speed*=1.8
+	on_fire = true
+	$AnimatedSprite2D/IgniteSprite.visible = true
+	_on_move_timer_timeout()
+
+
+func _on_fire_timer_timeout() -> void:
+	$AnimatedSprite2D/IgniteSprite.visible = false
+	$AnimatedSprite2D.play("burn_death")
+	$MoveTimer.stop()
+	stopped = true
+	get_parent().get_parent().enemy_count -= 1
+	get_parent().get_parent().dead_goblin("Peon")

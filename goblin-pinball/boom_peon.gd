@@ -3,13 +3,14 @@ extends AnimatableBody2D
 
 @onready var pinball_y_location = get_parent().get_parent().pinball_y_location
 
+
 var speed = 50
 
 var dir = Vector2.ZERO
 var x_dir_flip = false
 var y_dir_flip =  false
 
-var stopped
+var stopped = false
 
 var dead = false
 
@@ -32,10 +33,9 @@ func _physics_process(delta: float) -> void:
 		dir = global_position.direction_to(spawn_position)
 		if round(global_position) == spawn_position:
 			spawning = false
-			stopped = true
-			$MoveTimer.start(5)
+			_on_move_timer_timeout()
 		if !dead:
-			global_position += speed*dir*delta
+			global_position += (speed*2)*dir*delta
 	elif !stopped and !dead:
 		if global_position.x+50 >= get_window().size.x or global_position.x-50 <= 0:
 			if !x_dir_flip:
@@ -59,10 +59,10 @@ func die():
 	stopped = true
 	$Hitbox/CollisionShape2D.set_deferred("disabled",true)
 	$CollisionShape2D.set_deferred("disabled",true)
-	$BoomBox/CollisionShape2D.set_deferred("disabled",true)
 	$AnimatedSprite2D.visible = false
 	$Sprite2D.visible = true
 	get_parent().get_parent().enemy_count -= 1
+	get_parent().get_parent().dead_goblin("BoomPeon")
 
 func wipe():
 	var tween = create_tween()
@@ -71,7 +71,7 @@ func wipe():
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body != self:
-		var boom_strength = 3500.0
+		var boom_strength = 2500.0
 		var push_dir = (body.global_position-global_position).normalized()
 		if stopped:
 			body.apply_central_impulse(push_dir*boom_strength)
@@ -80,8 +80,12 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		boom()
 
 func boom():
+	$MoveTimer.stop()
 	stopped = true
 	$AnimatedSprite2D.play("boom")
+	for body in $BoomBox.get_overlapping_bodies():
+		if body.is_in_group("Goblin"):
+			body.ignite()
 	
 
 func _on_move_timer_timeout() -> void:
@@ -90,27 +94,23 @@ func _on_move_timer_timeout() -> void:
 		dir = Vector2.RIGHT.rotated(randf()*TAU)
 		
 		$AnimatedSprite2D.play("default")
-		$MoveTimer.start(randf_range(0.5,7.0))
+		$MoveTimer.start(randf_range(0.5,5.0))
 	else:
 		stopped = true
 		x_dir_flip = false
 		y_dir_flip = false
 		$AnimatedSprite2D.play("still")
-		$MoveTimer.start(randf_range(1.0,2.0))
+		$MoveTimer.start(randf_range(2.0,7.0))
 
 
 func _on_despawn_timeout() -> void:
 	queue_free()
 
 
-func _on_boom_box_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Goblin"):
-		body.ignite()
-		
 
 
 func ignite():
-	pass
+	boom()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if $AnimatedSprite2D.animation == "boom":

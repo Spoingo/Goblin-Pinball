@@ -12,10 +12,20 @@ var wipe_point = 0
 var ball_in_launcher = true
 
 var enemy_count = 0
+var game_started = false
+
+var balls_left = 2
 
 
-func _ready() -> void:
-	spawn_wave()
+@onready var peon = preload("res://peon.tscn")
+@onready var armor_peon = preload("res://ArmorPeon.tscn")
+@onready var boom_peon = preload("res://BoomPeon.tscn")
+
+
+@onready var dead_peon_sprite = preload("res://Untitled_Artwork 47 copy 2.png")
+@onready var dead_armor_sprite = preload("res://Untitled_Artwork 48.png")
+@onready var dead_boom_sprite = preload("res://Untitled_Artwork 46 copy 6.png")
+
 
 func _process(delta: float) -> void:
 	pinball_y_location = pinball.global_position.y + 45
@@ -23,17 +33,18 @@ func _process(delta: float) -> void:
 		$LaunchDetect.monitoring = true
 		$LaunchBlock.rotation_degrees = -90
 		$LaunchBlock2.rotation_degrees = -90
+		$LaunchBlock3.rotation_degrees = 90
 		$FlickBlock.rotation_degrees = 55
 	
 	
 
 	else:
 		$LaunchDetect.monitoring = false
-	if enemy_count <= 1:
+	if enemy_count <= 1 and game_started:
 		wave += 1
 		spawn_wave()
 	
-	if Input.is_action_pressed("Lshift") and Input.is_action_pressed("Rshift"):
+	if Input.is_action_pressed("Lshift") and Input.is_action_pressed("Rshift") and game_started:
 		if $wipe.is_stopped():
 			$wipe.start(1.0)
 	elif !$wipe.is_stopped():
@@ -42,7 +53,7 @@ func _process(delta: float) -> void:
 		wipe_screen(delta)
 
 func _on_timer_timeout() -> void:
-	$LaunchBlock.rotation_degrees = -84
+	$LaunchBlock.rotation_degrees = -90
 	$LaunchBlock2.rotation_degrees = -90
 
 
@@ -51,6 +62,7 @@ func _on_launch_detect_body_entered(body: Node2D) -> void:
 		ball_in_launcher = false
 		$LaunchBlock.rotation_degrees = -44
 		$LaunchBlock2.rotation_degrees = -140
+		$LaunchBlock3.rotation_degrees = -48
 		#$CenterRiser.position.y = 1047
 		$LaunchBlock/Timer.start()
 		$FlickBlock/FlickBlockTimer.start()
@@ -105,12 +117,22 @@ func spring_compression(amount: float) -> void:
 
 
 func new_ball():
-	var ball = load("res://pinball.tscn").instantiate()
-	pinball = ball
-	ball.global_position = Vector2(1035,990)
-	ball_in_launcher = true
-	add_child(ball)
+	if balls_left >= 1:
+		for ball in $UI/BallsLeft.get_children():
+			if ball.visible:
+				ball.visible = false
+				break
+		var ball = load("res://pinball.tscn").instantiate()
+		pinball = ball
+		ball.global_position = Vector2(1035,990)
+		ball_in_launcher = true
+		add_child(ball)
+		balls_left -= 1
+	else:
+		game_over()
 
+func game_over():
+	queue_free()
 
 func _on_riser_timer_timeout() -> void:
 	$CenterRiser.position.y = 1847
@@ -131,28 +153,60 @@ func wipe_screen(delta):
 
 func spawn_wave():
 	var wave_spawns = []
-	#if wave == 1:
-	wave_spawns = [
-		#[nodepath,position]
-		["res://BoomPeon.tscn",Vector2(150,275)],
-		["res://peon.tscn",Vector2(300,390)],
-		["res://BoomPeon.tscn",Vector2(450,275)],
-		["res://peon.tscn",Vector2(600,390)],
-		["res://BoomPeon.tscn",Vector2(750,275)]
-	]
+	if wave == 1:
+		wave_spawns = [
+			#[nodepath,position]
+			[peon,Vector2(535,490)],
+			[peon,Vector2(380,300)],
+			[peon,Vector2(690,300)]
+		]
+	if wave == 2:
+		wave_spawns = [
+			#[nodepath,position]
+			[armor_peon,Vector2(390,425)],
+			[armor_peon,Vector2(670,425)],
+			[peon,Vector2(300,240)],
+			[peon,Vector2(530,240)],
+			[peon,Vector2(760,240)]
+		]
+	if wave == 3:
+		wave_spawns = [
+			#[nodepath,position]
+			[armor_peon,Vector2(390,450)],
+			[armor_peon,Vector2(670,450)],
+			[armor_peon,Vector2(250,240)],
+			[boom_peon,Vector2(515,240)],
+			[armor_peon,Vector2(810,240)]
+		]
 	enemy_count += wave_spawns.size()
-	print(wave_spawns.size())
 	
 	for enemy in wave_spawns:
-		var enemy_spawn = load(enemy[0]).instantiate()
+		var enemy_spawn = enemy[0].instantiate()
 		enemy_spawn.spawn_position = enemy[1]
 		enemy_spawn.position = enemy[1]
 		enemy_spawn.position.y = -4
 		$Enemies.add_child(enemy_spawn)
 	
 
+func dead_goblin(gob_type):
+	var gob_sprite = TextureRect.new()
+	if gob_type == "Peon":
+		gob_sprite.texture = dead_peon_sprite
+		$UI/VBoxContainer/GoblinCorpses.add_child(gob_sprite)
+	if gob_type == "ArmorPeon":
+		gob_sprite.texture = dead_armor_sprite
+		$UI/VBoxContainer/ArmorGoblinCorpses.add_child(gob_sprite)
+	if gob_type == "BoomPeon":
+		gob_sprite.texture = dead_boom_sprite
+		$UI/VBoxContainer/BoomGoblinCorpses.add_child(gob_sprite)
 
 
 func _on_wipe_timeout() -> void:
 	wipe_point = 0
 	wiping_screen = true
+
+
+func _on_play_button_pressed() -> void:
+	$UI/MenuOverlay.visible = false
+	game_started = true
+	spawn_wave()

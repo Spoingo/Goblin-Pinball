@@ -19,7 +19,7 @@ var flip_force = 1350
 
 func _physics_process(delta: float) -> void:
 	
-	if !get_parent().ball_in_launcher:
+	if !get_parent().ball_in_launcher and get_parent().game_started:
 		if Input.is_action_pressed("Lshift"):
 			left_flipper = true
 		elif L_rotation_value <= left_flipper_extend:

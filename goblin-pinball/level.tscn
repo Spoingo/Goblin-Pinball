@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://b6pkk42c4pey5" path="res://launcher.gd" id="4_0b4ue"]
 [ext_resource type="Texture2D" uid="uid://ci4870rdbv1w2" path="res://Pinball.png" id="8_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://duq7autw1iu2j" path="res://IMG_0069.png" id="8_km5ld"]
+[ext_resource type="Texture2D" uid="uid://s3glmuwukxho" path="res://Untitled_Artwork 46 copy 4.png" id="9_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://b8uwx5esqh475" path="res://Pinball_icon.png" id="10_8cye3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vdxpe"]
 friction = 0.15
@@ -243,37 +245,33 @@ color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 wait_time = 5.0
 one_shot = true
 
+[node name="LaunchBlock3" type="RigidBody2D" parent="." unique_id=693038670]
+position = Vector2(1092, 925)
+rotation = 1.5707964
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchBlock3" unique_id=1864263825]
+position = Vector2(-61.699036, 0)
+shape = SubResource("RectangleShape2D_u4kl7")
+
+[node name="ColorRect" type="ColorRect" parent="LaunchBlock3" unique_id=54074046]
+offset_left = -133.73839
+offset_top = -9.749237
+offset_right = 8.880936
+offset_bottom = 11.250763
+pivot_offset = Vector2(124.97766, 9.8479)
+color = Color(0.32156864, 0.15686275, 0.09411765, 1)
+
+[node name="Timer" type="Timer" parent="LaunchBlock3" unique_id=659150014]
+wait_time = 5.0
+one_shot = true
+
 [node name="LaunchDetect" type="Area2D" parent="." unique_id=1835291397]
 position = Vector2(1005, 622)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchDetect" unique_id=2115702784]
 position = Vector2(13, 14)
 shape = SubResource("RectangleShape2D_f8gmq")
-
-[node name="UI" type="Control" parent="." unique_id=1457373358]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1260.0
-offset_top = 62.0
-offset_right = 1260.0
-offset_bottom = 62.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=87303752]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="UI/VBoxContainer" unique_id=928849666]
-layout_mode = 2
-text = "Points"
-
-[node name="Label2" type="Label" parent="UI/VBoxContainer" unique_id=1713843476]
-layout_mode = 2
-text = "Points"
 
 [node name="FlickBlock" type="RigidBody2D" parent="." unique_id=392595880]
 position = Vector2(1093.9999, 359)
@@ -328,11 +326,115 @@ offset_top = 4.0
 offset_bottom = 1071.0
 color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=742767845]
+
+[node name="MenuOverlay" type="VBoxContainer" parent="UI" unique_id=1510399047]
+anchors_preset = -1
+anchor_left = 0.37
+anchor_top = 0.35
+anchor_right = 0.37
+anchor_bottom = 0.35
+offset_left = -269.0
+offset_top = -181.5
+offset_right = 269.0
+offset_bottom = 181.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="TextureRect" type="TextureRect" parent="UI/MenuOverlay" unique_id=326603559]
+layout_mode = 2
+texture = ExtResource("9_i2t4f")
+
+[node name="PlayButton" type="Button" parent="UI/MenuOverlay" unique_id=1652679132]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "play
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1860071076]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = -1
+anchor_left = 0.75
+anchor_right = 0.8
+offset_right = 128.0
+offset_bottom = 128.0
+
+[node name="GoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=22986897]
+layout_mode = 2
+theme_override_constants/h_separation = -100
+theme_override_constants/v_separation = -84
+
+[node name="ArmorGoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=1868314426]
+layout_mode = 2
+theme_override_constants/h_separation = -100
+theme_override_constants/v_separation = -84
+
+[node name="BoomGoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=1634132632]
+layout_mode = 2
+theme_override_constants/h_separation = -100
+theme_override_constants/v_separation = -84
+
+[node name="BallsLeft" type="HBoxContainer" parent="UI" unique_id=1421197868]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -128.0
+offset_right = -56.0
+grow_vertical = 0
+theme_override_constants/separation = -64
+
+[node name="TextureRect" type="TextureRect" parent="UI/BallsLeft" unique_id=224008108]
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/BallsLeft" unique_id=697375765]
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/BallsLeft" unique_id=816799736]
+visible = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect4" type="TextureRect" parent="UI/BallsLeft" unique_id=1921857950]
+visible = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/BallsLeft" unique_id=200278606]
+visible = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect6" type="TextureRect" parent="UI/BallsLeft" unique_id=1486665580]
+visible = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
+[node name="TextureRect7" type="TextureRect" parent="UI/BallsLeft" unique_id=393075224]
+visible = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_8cye3")
+
 [connection signal="body_entered" from="LBumper" to="." method="_on_Lbumper_body_entered"]
 [connection signal="body_entered" from="RBumper" to="." method="_on_Rbumper_body_entered"]
 [connection signal="timeout" from="LaunchBlock/Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="LaunchBlock2/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="LaunchBlock3/Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="LaunchDetect" to="." method="_on_launch_detect_body_entered"]
 [connection signal="timeout" from="FlickBlock/FlickBlockTimer" to="." method="_on_flick_block_timer_timeout"]
 [connection signal="timeout" from="CenterRiser/RiserTimer" to="." method="_on_riser_timer_timeout"]
 [connection signal="timeout" from="wipe" to="." method="_on_wipe_timeout"]
+[connection signal="pressed" from="UI/MenuOverlay/PlayButton" to="." method="_on_play_button_pressed"]

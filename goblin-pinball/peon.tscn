@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://c78ygm4v0qwau" path="res://peon.gd" id="1_1jjwk"]
 [ext_resource type="Texture2D" uid="uid://cger0aafyu05i" path="res://Assets/Goblins/Peon_Walk1.png" id="1_ksfh5"]
 [ext_resource type="Texture2D" uid="uid://cx37na05qwmb8" path="res://Assets/Goblins/Peon_Walk2.png" id="2_1jjwk"]
+[ext_resource type="Texture2D" uid="uid://5254uxphjvgx" path="res://Untitled_Artwork 46 copy 3.png" id="2_ybqrk"]
 [ext_resource type="Texture2D" uid="uid://bvga1fvorf35g" path="res://Untitled_Artwork 42 copy 3.png" id="4_1jjwk"]
+[ext_resource type="Texture2D" uid="uid://n23hoo6u7lj1" path="res://Untitled_Artwork 46 copy 2.png" id="4_2ovaq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rdkos"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ybqrk")
+}],
+"loop": 1,
+"name": &"burn_death",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_ksfh5")
@@ -19,6 +29,17 @@ animations = [{
 "speed": 2.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_lmrx4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2ovaq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lmrx4"]
 radius = 19.0
 height = 168.0
@@ -27,7 +48,7 @@ height = 168.0
 radius = 24.999998
 height = 179.99998
 
-[node name="Peon" type="AnimatableBody2D" unique_id=136263441]
+[node name="Peon" type="AnimatableBody2D" unique_id=136263441 groups=["Goblin"]]
 scale = Vector2(0.2, 0.2)
 collision_layer = 2
 collision_mask = 2
@@ -36,10 +57,15 @@ script = ExtResource("1_1jjwk")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1875778023]
 position = Vector2(-170, 5.0000153)
 sprite_frames = SubResource("SpriteFrames_rdkos")
+animation = &"burn_death"
 autoplay = "default"
-frame = 1
-frame_progress = 0.21842724
 offset = Vector2(154.99998, 119.999985)
+
+[node name="IgniteSprite" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=713666734]
+visible = false
+position = Vector2(20.000122, 115)
+sprite_frames = SubResource("SpriteFrames_lmrx4")
+flip_h = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1904318821]
 visible = false
@@ -62,7 +88,11 @@ shape = SubResource("CapsuleShape2D_2ovaq")
 
 [node name="MoveTimer" type="Timer" parent="." unique_id=2112145486]
 one_shot = true
-autostart = true
+
+[node name="FireTimer" type="Timer" parent="." unique_id=1761690141]
+wait_time = 5.0
+one_shot = true
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

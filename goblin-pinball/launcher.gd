@@ -8,7 +8,7 @@ var rest_ypos = 1080
 
 func _physics_process(delta: float) -> void:
 	if $Area2D.has_overlapping_bodies():
-		if Input.is_action_pressed("Rshift"):
+		if Input.is_action_pressed("Rshift") and get_parent().game_started:
 			if position.y < rest_ypos+max_extend:
 				pull_rate *= .97
 				position.y += pull_rate*delta
