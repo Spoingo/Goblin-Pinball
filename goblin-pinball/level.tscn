@@ -370,12 +370,12 @@ anchor_top = 0.35
 anchor_right = 0.37
 anchor_bottom = 0.35
 offset_left = -269.0
-offset_top = -181.5
+offset_top = -290.0
 offset_right = 269.0
-offset_bottom = 181.5
+offset_bottom = 454.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 20
 
 [node name="TextureRect" type="TextureRect" parent="UI/MenuOverlay" unique_id=326603559]
 layout_mode = 2
@@ -387,6 +387,56 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 72
 text = "play
 "
+
+[node name="SettingsButton" type="Button" parent="UI/MenuOverlay" unique_id=80600445]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "settings"
+
+[node name="CardsButton" type="Button" parent="UI/MenuOverlay" unique_id=1783345375]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "cards"
+
+[node name="GameOverMenu" type="VBoxContainer" parent="UI" unique_id=2108412158]
+visible = false
+anchors_preset = -1
+anchor_left = 0.37
+anchor_top = 0.35
+anchor_right = 0.37
+anchor_bottom = 0.35
+offset_left = -269.0
+offset_top = -290.0
+offset_right = 269.0
+offset_bottom = 454.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TextureRect" type="TextureRect" parent="UI/GameOverMenu" unique_id=645484108]
+layout_mode = 2
+texture = ExtResource("9_i2t4f")
+
+[node name="PlayButton" type="Button" parent="UI/GameOverMenu" unique_id=1950537447]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "play again
+"
+
+[node name="SettingsButton" type="Button" parent="UI/GameOverMenu" unique_id=410370244]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "settings"
+
+[node name="CardsButton" type="Button" parent="UI/GameOverMenu" unique_id=1567821544]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 72
+text = "cards"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1860071076]
 custom_minimum_size = Vector2(400, 0)
