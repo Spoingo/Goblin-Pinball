@@ -5,11 +5,11 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lmrx4"]
 radius = 13.034645
-height = 161.20041
+height = 170.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wwn2e"]
 radius = 13.034645
-height = 161.20041
+height = 170.0
 
 [node name="flippers" type="Node2D" unique_id=617354247]
 script = ExtResource("1_4mnnx")
@@ -25,7 +25,7 @@ texture = ExtResource("2_4mnnx")
 offset = Vector2(85, -7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lflipper" unique_id=102400243]
-position = Vector2(64.00001, -13)
+position = Vector2(61.339127, -12.7480135)
 rotation = 1.6715881
 shape = SubResource("CapsuleShape2D_lmrx4")
 
@@ -41,6 +41,6 @@ texture = ExtResource("2_4mnnx")
 offset = Vector2(85, -7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rflipper" unique_id=2059325013]
-position = Vector2(64, -13)
+position = Vector2(62.278828, -13.090037)
 rotation = 1.6720254
 shape = SubResource("CapsuleShape2D_wwn2e")

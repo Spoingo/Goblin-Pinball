@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		if !dead:
 			global_position += (speed*2)*dir*delta
 	elif !stopped and !dead:
-		if global_position.x+50 >= get_window().size.x or global_position.x-50 <= 0:
+		if global_position.x+410 >= get_window().size.x or global_position.x-50 <= 0:
 			if !x_dir_flip:
 				x_dir_flip = true
 				dir.x *= -1
@@ -70,13 +70,13 @@ func wipe():
 	tween.tween_callback(queue_free)
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body != self:
+	if body == get_parent().get_parent().pinball:
 		var boom_strength = 2500.0
 		var push_dir = (body.global_position-global_position).normalized()
-		if stopped:
-			body.apply_central_impulse(push_dir*boom_strength)
-		else:
-			body.apply_central_impulse(-push_dir*boom_strength)
+		#if stopped:
+		body.apply_central_impulse(push_dir*boom_strength)
+		#else:
+			#body.apply_central_impulse(-push_dir*boom_strength)
 		boom()
 
 func boom():

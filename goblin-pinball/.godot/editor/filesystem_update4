@@ -1,6 +1,6 @@
-res://level.gd
 res://level.tscn
-res://ArmorPeon.tscn
-res://BoomPeon.tscn
+res://flippers.tscn
+res://level.gd
 res://armor_peon.gd
+res://boom_peon.gd
 res://peon.gd

@@ -1,3 +1,6 @@
+ColorRect
+CollisionShape2D
+RigidBody2D
 TextureRect
 Timer
 AnimatedSprite2D
@@ -9,6 +12,3 @@ Button
 CanvasLayer
 Control
 Node
-CollisionShape2D
-Area2D
-ColorRect

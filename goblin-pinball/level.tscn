@@ -57,8 +57,18 @@ bounce = 2.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_rdkos"]
 radius = 55.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(93, 20)
+
 [node name="Level" type="Node2D" unique_id=1410075348]
 script = ExtResource("1_1ainy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1278511823]
+offset_left = 1065.0
+offset_top = -147.0
+offset_right = 1487.0
+offset_bottom = 1176.0
+color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 
 [node name="Background1" type="ColorRect" parent="." unique_id=854758021]
 offset_right = 1080.0
@@ -92,16 +102,18 @@ scale = Vector2(-1, 1)
 polygon = PackedVector2Array(73, 141, 460, 231, 73, 192)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Walls" unique_id=1543944690]
-position = Vector2(128, 809)
-polygon = PackedVector2Array(11, -33, 66, 43, 136, 85, 192, 137, 168, 157, 62, 142, 4, 82, -20, -32, -13, -51)
+position = Vector2(123, 818)
+polygon = PackedVector2Array(-8, -47, 45, 4, 106, 46, 134, 71, 116, 86, 52, 82, -1, 48, -26, -14, -27, -63)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Walls" unique_id=1809577682]
 position = Vector2(955, 811)
 scale = Vector2(-1, 1)
-polygon = PackedVector2Array(65, 42, 135, 81, 189, 134, 165, 156, 64, 142, 7, 87, -15, 28, -21, -50, -14, -53, 14, -34)
+polygon = PackedVector2Array(39, 13, 100, 53, 126, 78, 107, 93, 39, 88, -9, 54, -35, -3, -35, -57, -11, -39)
 
 [node name="LBumper" type="Area2D" parent="." unique_id=1782239140]
-position = Vector2(217, 878)
+position = Vector2(177, 841)
+rotation = -0.06981317
+scale = Vector2(0.75, 0.75)
 
 [node name="BumpSprite" type="Sprite2D" parent="LBumper" unique_id=941024480]
 visible = false
@@ -123,7 +135,9 @@ shape = SubResource("RectangleShape2D_lmrx4")
 one_way_collision = true
 
 [node name="RBumper" type="Area2D" parent="." unique_id=1399877953]
-position = Vector2(869, 878)
+position = Vector2(909, 841)
+rotation = 0.06981317
+scale = Vector2(0.75, 0.75)
 
 [node name="BumpSprite" type="Sprite2D" parent="RBumper" unique_id=1019970597]
 visible = false
@@ -136,7 +150,7 @@ texture = ExtResource("2_km5ld")
 texture = ExtResource("2_n6hdu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RBumper" unique_id=1374320759]
-position = Vector2(7.6140747, -27.168396)
+position = Vector2(6.4699707, -24.415283)
 rotation = 2.38155
 shape = SubResource("RectangleShape2D_hifvt")
 one_way_collision = true
@@ -205,7 +219,7 @@ texture = ExtResource("8_km5ld")
 
 [node name="LaunchBlock" type="RigidBody2D" parent="." unique_id=851335782]
 position = Vector2(1092, 658)
-rotation = -1.4750032
+rotation = -0.80285144
 freeze = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchBlock" unique_id=247818019]
@@ -221,12 +235,12 @@ pivot_offset = Vector2(124.97766, 9.8479)
 color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 
 [node name="Timer" type="Timer" parent="LaunchBlock" unique_id=665741599]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 
 [node name="LaunchBlock2" type="RigidBody2D" parent="." unique_id=1776477419]
 position = Vector2(-8, 658)
-rotation = -2.5132742
+rotation = -2.3387413
 freeze = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchBlock2" unique_id=1001430846]
@@ -240,10 +254,6 @@ offset_right = 8.880936
 offset_bottom = 11.250763
 pivot_offset = Vector2(124.97766, 9.8479)
 color = Color(0.32156864, 0.15686275, 0.09411765, 1)
-
-[node name="Timer" type="Timer" parent="LaunchBlock2" unique_id=831895100]
-wait_time = 5.0
-one_shot = true
 
 [node name="LaunchBlock3" type="RigidBody2D" parent="." unique_id=693038670]
 position = Vector2(1092, 925)
@@ -261,10 +271,6 @@ offset_right = 8.880936
 offset_bottom = 11.250763
 pivot_offset = Vector2(124.97766, 9.8479)
 color = Color(0.32156864, 0.15686275, 0.09411765, 1)
-
-[node name="Timer" type="Timer" parent="LaunchBlock3" unique_id=659150014]
-wait_time = 5.0
-one_shot = true
 
 [node name="LaunchDetect" type="Area2D" parent="." unique_id=1835291397]
 position = Vector2(1005, 622)
@@ -312,6 +318,35 @@ shape = SubResource("CircleShape2D_rdkos")
 [node name="RiserTimer" type="Timer" parent="CenterRiser" unique_id=1947314445]
 wait_time = 5.0
 one_shot = true
+
+[node name="BumperLane" type="RigidBody2D" parent="." unique_id=475666671]
+position = Vector2(260, 891)
+rotation = 0.6457718
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BumperLane" unique_id=786484336]
+position = Vector2(46.771362, 9.999817)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="ColorRect" type="ColorRect" parent="BumperLane" unique_id=1360296013]
+offset_right = 93.35083
+offset_bottom = 20.0
+color = Color(0.32156864, 0.15686275, 0.09411765, 1)
+
+[node name="BumperLane2" type="RigidBody2D" parent="." unique_id=448775328]
+position = Vector2(826, 891.0001)
+rotation = -0.6457718
+scale = Vector2(-1, 1)
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BumperLane2" unique_id=488874209]
+position = Vector2(46.771362, 9.999817)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="ColorRect" type="ColorRect" parent="BumperLane2" unique_id=1280055771]
+offset_right = 93.35083
+offset_bottom = 20.0
+color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1104772433]
 y_sort_enabled = true
@@ -386,53 +421,58 @@ offset_left = -360.0
 offset_top = -128.0
 offset_right = -56.0
 grow_vertical = 0
-theme_override_constants/separation = -64
+theme_override_constants/separation = -87
 
 [node name="TextureRect" type="TextureRect" parent="UI/BallsLeft" unique_id=224008108]
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect2" type="TextureRect" parent="UI/BallsLeft" unique_id=697375765]
+[node name="TextureRect2" type="TextureRect" parent="UI/BallsLeft" unique_id=1561589076]
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect3" type="TextureRect" parent="UI/BallsLeft" unique_id=816799736]
+[node name="TextureRect3" type="TextureRect" parent="UI/BallsLeft" unique_id=609682520]
 visible = false
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect4" type="TextureRect" parent="UI/BallsLeft" unique_id=1921857950]
+[node name="TextureRect4" type="TextureRect" parent="UI/BallsLeft" unique_id=755819934]
 visible = false
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect5" type="TextureRect" parent="UI/BallsLeft" unique_id=200278606]
+[node name="TextureRect5" type="TextureRect" parent="UI/BallsLeft" unique_id=429565336]
 visible = false
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect6" type="TextureRect" parent="UI/BallsLeft" unique_id=1486665580]
+[node name="TextureRect6" type="TextureRect" parent="UI/BallsLeft" unique_id=217491869]
 visible = false
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
-[node name="TextureRect7" type="TextureRect" parent="UI/BallsLeft" unique_id=393075224]
+[node name="TextureRect7" type="TextureRect" parent="UI/BallsLeft" unique_id=1827730898]
 visible = false
 layout_mode = 2
-offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
 [connection signal="body_entered" from="LBumper" to="." method="_on_Lbumper_body_entered"]
 [connection signal="body_entered" from="RBumper" to="." method="_on_Rbumper_body_entered"]
 [connection signal="timeout" from="LaunchBlock/Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="LaunchBlock2/Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="LaunchBlock3/Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="LaunchDetect" to="." method="_on_launch_detect_body_entered"]
 [connection signal="timeout" from="FlickBlock/FlickBlockTimer" to="." method="_on_flick_block_timer_timeout"]
 [connection signal="timeout" from="CenterRiser/RiserTimer" to="." method="_on_riser_timer_timeout"]

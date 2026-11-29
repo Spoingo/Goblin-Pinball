@@ -60,8 +60,8 @@ func _on_timer_timeout() -> void:
 func _on_launch_detect_body_entered(body: Node2D) -> void:
 	if body == pinball:
 		ball_in_launcher = false
-		$LaunchBlock.rotation_degrees = -44
-		$LaunchBlock2.rotation_degrees = -140
+		$LaunchBlock.rotation_degrees = -46
+		$LaunchBlock2.rotation_degrees = -134
 		$LaunchBlock3.rotation_degrees = -48
 		#$CenterRiser.position.y = 1047
 		$LaunchBlock/Timer.start()

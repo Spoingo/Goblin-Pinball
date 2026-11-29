@@ -71,7 +71,7 @@ func wipe():
 	tween.tween_callback(queue_free)
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body != self:
+	if body == get_parent().get_parent().pinball:
 		die()
 
 
