@@ -2,14 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cledupjga0sgw" path="res://flippers.gd" id="1_4mnnx"]
 [ext_resource type="Texture2D" uid="uid://dc71kx25vbqga" path="res://Assets/FieldTextures/Flipper.png" id="2_4mnnx"]
+[ext_resource type="AudioStream" uid="uid://46bgglv7v0mk" path="res://Assets/Audio/SFX/Flipper.mp3" id="3_wwn2e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lmrx4"]
-radius = 13.034645
-height = 170.0
+radius = 15.0
+height = 182.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wwn2e"]
-radius = 13.034645
-height = 170.0
+radius = 15.0
+height = 182.0
 
 [node name="flippers" type="Node2D" unique_id=617354247]
 script = ExtResource("1_4mnnx")
@@ -20,12 +21,12 @@ rotation = 0.34906584
 
 [node name="Sprite2D" type="Sprite2D" parent="Lflipper" unique_id=1376592014]
 position = Vector2(1, 0)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.64, 0.64)
 texture = ExtResource("2_4mnnx")
 offset = Vector2(85, -7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lflipper" unique_id=102400243]
-position = Vector2(61.339127, -12.7480135)
+position = Vector2(68, -14)
 rotation = 1.6715881
 shape = SubResource("CapsuleShape2D_lmrx4")
 
@@ -36,11 +37,16 @@ scale = Vector2(-1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="Rflipper" unique_id=2087896550]
 position = Vector2(1, 0)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.64, 0.64)
 texture = ExtResource("2_4mnnx")
 offset = Vector2(85, -7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rflipper" unique_id=2059325013]
-position = Vector2(62.278828, -13.090037)
+position = Vector2(68, -14)
 rotation = 1.6720254
 shape = SubResource("CapsuleShape2D_wwn2e")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=217884478]
+stream = ExtResource("3_wwn2e")
+volume_db = -2.0
+max_polyphony = 10

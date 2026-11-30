@@ -21,6 +21,8 @@ func _physics_process(delta: float) -> void:
 	
 	if !get_parent().ball_in_launcher and get_parent().game_started:
 		if Input.is_action_pressed("Lshift"):
+			if !left_flipper:
+				$AudioStreamPlayer2D.play()
 			left_flipper = true
 		elif L_rotation_value <= left_flipper_extend:
 			left_flipper = false
@@ -35,6 +37,8 @@ func _physics_process(delta: float) -> void:
 			if L_rotation_value >= left_flipper_rest:
 				L_rotation_value = left_flipper_rest
 		if Input.is_action_pressed("Rshift"):
+			if !right_flipper:
+				$AudioStreamPlayer2D.play()
 			right_flipper = true
 		elif R_rotation_value >= 220:
 			right_flipper = false

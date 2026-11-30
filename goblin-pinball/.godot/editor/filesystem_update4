@@ -9,3 +9,14 @@ res://PowerUps/multi_ball.tscn
 res://PowerUps/one_up.tscn
 res://PowerUps/multi_ball.gd
 res://PowerUps/one_up.gd
+res://pinball.gd
+res://Cards/card_template.gd
+res://card_pickup.gd
+res://Cards/FusionDouglasCard.tscn
+res://Cards/FusionDouglasCard.gd
+res://card_pickup.tscn
+res://flippers.tscn
+res://flippers.gd
+res://Assets/Audio/SFX/Bumper.mp3
+res://Goblins/BoomPeon.tscn
+res://Goblins/peon.tscn

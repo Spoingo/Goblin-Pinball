@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bbxbsbbovc0xe"]
+
+[ext_resource type="Script" uid="uid://clieifimlekpt" path="res://card_pickup.gd" id="1_0omla"]
+[ext_resource type="Texture2D" uid="uid://cldqekh0wyw71" path="res://CardIcon.png" id="1_34vyg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0omla"]
+size = Vector2(33, 47)
+
+[node name="CardPickup" type="Area2D" unique_id=290696792]
+script = ExtResource("1_0omla")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1759584848]
+position = Vector2(19, 20)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_34vyg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=283736113]
+position = Vector2(3.5, -1.5)
+shape = SubResource("RectangleShape2D_0omla")
+disabled = true
+
+[node name="Timer" type="Timer" parent="." unique_id=664072214]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://5254uxphjvgx" path="res://Untitled_Artwork 46 copy 3.png" id="2_ybqrk"]
 [ext_resource type="Texture2D" uid="uid://bvga1fvorf35g" path="res://Untitled_Artwork 42 copy 3.png" id="4_1jjwk"]
 [ext_resource type="Texture2D" uid="uid://n23hoo6u7lj1" path="res://Untitled_Artwork 46 copy 2.png" id="4_2ovaq"]
+[ext_resource type="AudioStream" uid="uid://bprh8ytch78pg" path="res://Assets/Audio/SFX/ignite.mp3" id="7_7hmla"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rdkos"]
 animations = [{
@@ -57,7 +58,6 @@ script = ExtResource("1_1jjwk")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1875778023]
 position = Vector2(-170, 5.0000153)
 sprite_frames = SubResource("SpriteFrames_rdkos")
-animation = &"burn_death"
 autoplay = "default"
 offset = Vector2(154.99998, 119.999985)
 
@@ -92,6 +92,9 @@ one_shot = true
 [node name="FireTimer" type="Timer" parent="." unique_id=1761690141]
 wait_time = 5.0
 one_shot = true
+
+[node name="IgniteSFX" type="AudioStreamPlayer2D" parent="." unique_id=1862159205]
+stream = ExtResource("7_7hmla")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

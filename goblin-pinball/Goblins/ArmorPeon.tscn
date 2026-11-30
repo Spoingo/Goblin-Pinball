@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://n23hoo6u7lj1" path="res://Untitled_Artwork 46 copy 2.png" id="3_hd236"]
 [ext_resource type="Texture2D" uid="uid://cdcweijrugpia" path="res://Assets/FieldTextures/Untitled_Artwork 46.png" id="3_pu0ya"]
 [ext_resource type="Texture2D" uid="uid://dbx12s7wug6jd" path="res://Untitled_Artwork 50.png" id="4_yjkfc"]
+[ext_resource type="AudioStream" uid="uid://bprh8ytch78pg" path="res://Assets/Audio/SFX/ignite.mp3" id="7_ec2b0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qtu2u"]
 bounce = 0.5
@@ -96,6 +97,9 @@ one_shot = true
 [node name="FireTimer" type="Timer" parent="." unique_id=914740916]
 wait_time = 5.0
 one_shot = true
+
+[node name="IgniteSFX" type="AudioStreamPlayer2D" parent="." unique_id=627673254]
+stream = ExtResource("7_ec2b0")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

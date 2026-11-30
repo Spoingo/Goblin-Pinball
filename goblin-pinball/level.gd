@@ -3,6 +3,11 @@ extends Node2D
 
 var pinballs = []
 
+var blinsball_cards = [
+	#[card, acquired]
+	["Fusion Douglas", "res://Cards/FusionDouglasCard.tscn", false]
+]
+
 
 @onready var pinball_y_location = 0
 
@@ -86,6 +91,12 @@ var GameOver = false
 	],
 ]
 
+
+var current_card
+
+func _ready() -> void:
+	load_game()
+
 func _process(delta: float) -> void:
 	if pinballs.size() != 0:
 		pinball_y_location = pinballs[0].global_position.y + 45
@@ -113,14 +124,18 @@ func _process(delta: float) -> void:
 		wipe_screen(delta)
 
 func _on_timer_timeout() -> void:
-	$LaunchBlock.rotation_degrees = -90
-	$LaunchBlock2.rotation_degrees = -90
+	$LaunchBlock.position.y = 750
+	$LaunchBlock2.position.y = 750
+	$LaunchBlock.rotation_degrees = 78
+	$LaunchBlock2.rotation_degrees = -258
 
 
 func _on_launch_detect_body_entered(body: Node2D) -> void:
 	if body in pinballs:
 		ball_in_launcher = false
+		$LaunchBlock.position.y = 658
 		$LaunchBlock.rotation_degrees = -46
+		$LaunchBlock2.position.y = 658
 		$LaunchBlock2.rotation_degrees = -134
 		$LaunchBlock3.rotation_degrees = -48
 		#$CenterRiser.position.y = 1047
@@ -139,6 +154,8 @@ func _on_Lbumper_body_entered(body: Node2D) -> void:
 		if incoming_velocity_component < 0:
 			body.linear_velocity -= push_dir * incoming_velocity_component
 		body.apply_central_impulse(push_dir * bounce_strength)
+		
+		$LBumper/AudioStreamPlayer2D.play()
 		
 		$LBumper/BumpSprite.visible = true
 		await get_tree().create_timer(0.1).timeout
@@ -160,6 +177,8 @@ func _on_Rbumper_body_entered(body: Node2D) -> void:
 		if incoming_velocity_component < 0:
 			body.linear_velocity -= push_dir * incoming_velocity_component
 		body.apply_central_impulse(push_dir * bounce_strength)
+		
+		$RBumper/AudioStreamPlayer2D.play()
 		
 		$RBumper/BumpSprite.visible = true
 		await get_tree().create_timer(0.1).timeout
@@ -197,9 +216,12 @@ func new_ball():
 		game_over()
 
 func game_over():
+	$GameMusic.stop()
+	$MenuMusic.play()
 	$UI/GameOverMenu.visible = true
 	game_started = false
 	GameOver = true
+	save_game()
 
 func _on_riser_timer_timeout() -> void:
 	$CenterRiser.position.y = 1847
@@ -251,6 +273,12 @@ func dead_goblin(gob_type):
 		gob_sprite.texture = dead_boom_sprite
 		$UI/VBoxContainer/BoomGoblinCorpses.add_child(gob_sprite)
 
+func card_overlay(front,back):
+	current_card = [load(front),load(back)]
+	$UI/CardOverlay/TextureRect.texture = current_card[0]
+	$UI/CardOverlay.visible = true
+	$UI/CardBackButton.visible = false
+	#$UI/CardMenu.visible = false
 
 func _on_wipe_timeout() -> void:
 	wipe_point = 0
@@ -263,6 +291,9 @@ func _on_play_button_pressed() -> void:
 	else:
 		$UI/MenuOverlay.visible = false
 		game_started = true
+	
+	$MenuMusic.stop()
+	$GameMusic.play()
 	#spawn_wave()
 
 
@@ -289,6 +320,17 @@ func _on_play_again_button_pressed() -> void:
 	GameOver = false
 	#spawn_wave()
 
+func pickup_card():
+	var picked_card
+	blinsball_cards.shuffle()
+	for card in blinsball_cards:
+		if !card[2]:
+			picked_card = load(card[1]).instantiate()
+			$UI/PickUpLabel.text = card[0]+"\ncard acquired"
+			card[2] = true
+	$UI/CardMenu/ScrollContainer/Cards.add_child(picked_card)
+	$UI/PickUpLabel.visible = true
+	$UI/PickUpLabel/Timer.start()
 
 func _on_cards_button_pressed() -> void:
 	$UI/GameOverMenu.visible = false
@@ -299,9 +341,45 @@ func _on_cards_button_pressed() -> void:
 
 
 func _on_card_back_button_pressed() -> void:
-	if $UI/CardOverlay.visible:
-		$UI/CardOverlay.visible = false
-	else:
-		$UI/MenuOverlay.visible = true
-		$UI/CardMenu.visible = false
-		$UI/CardBackButton.visible = false
+	$UI/MenuOverlay.visible = true
+	$UI/CardMenu.visible = false
+	$UI/CardBackButton.visible = false
+
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventMouseButton:
+		#if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			#if $UI/CardOverlay.visible == true:
+				#$UI/CardOverlay.visible = false
+
+
+func _on_CardOverlay_flip_button_pressed() -> void:
+	if $UI/CardOverlay/TextureRect.texture == current_card[0]:
+		$UI/CardOverlay/TextureRect.texture = current_card[1]
+	elif $UI/CardOverlay/TextureRect.texture == current_card[1]:
+		$UI/CardOverlay/TextureRect.texture = current_card[0]
+
+func _on_CardOverlay_back_button_pressed() -> void:
+	$UI/CardOverlay.visible = false
+	$UI/CardBackButton.visible = true
+	#$UI/CardMenu.visible = true
+
+
+func _on_PickupLabel_timer_timeout() -> void:
+	$UI/PickUpLabel.visible = false
+
+func save_game():
+	var save_file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	save_file.store_string(JSON.stringify(blinsball_cards))
+	save_file.close()
+
+func load_game():
+	if not FileAccess.file_exists("user://savegame.save"):
+		return
+	var save_file = FileAccess.open("user://savegame.save", FileAccess.READ)
+	blinsball_cards = JSON.parse_string(save_file.get_as_text())
+	save_file.close()
+	
+	for card in blinsball_cards:
+		if card[2]:
+			var picked_card = load(card[1]).instantiate()
+			$UI/CardMenu/ScrollContainer/Cards.add_child(picked_card)

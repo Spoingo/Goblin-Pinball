@@ -68,7 +68,11 @@ func die():
 	
 	var random1 = randi_range(1,50)
 	print(random1)
-	if random1 <= 4:
+	if random1 == 1:
+		var card_drop = load("res://card_pickup.tscn").instantiate()
+		card_drop.position = global_position
+		get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",card_drop)
+	elif random1 <= 5:
 		var random2 = randi_range(1,2)
 		if random2 == 1:
 			var powerup = load("res://PowerUps/multi_ball.tscn").instantiate()
@@ -114,6 +118,7 @@ func _on_despawn_timeout() -> void:
 
 
 func ignite():
+	$IgniteSFX.play()
 	$FireTimer.start(randf_range(3.0,5.0))
 	speed*=1.8
 	on_fire = true

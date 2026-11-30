@@ -65,8 +65,11 @@ func die():
 	get_parent().get_parent().dead_goblin("BoomPeon")
 	
 	var random1 = randi_range(1,50)
-	print(random1)
-	if random1 <= 4:
+	if random1 == 1:
+		var card_drop = load("res://card_pickup.tscn").instantiate()
+		card_drop.position = global_position
+		get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",card_drop)
+	elif random1 <= 5:
 		var random2 = randi_range(1,2)
 		if random2 == 1:
 			var powerup = load("res://PowerUps/multi_ball.tscn").instantiate()
@@ -84,6 +87,7 @@ func wipe():
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body in get_parent().get_parent().pinballs:
+		$AudioStreamPlayer2D.play()
 		var boom_strength = 2500.0
 		var push_dir = (body.global_position-global_position).normalized()
 		#if stopped:
