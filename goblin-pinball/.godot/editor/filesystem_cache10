@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796016828
+::res://::1796034811
 CardIcon.png::CompressedTexture2D::5552090932940007858::1796008610::1796008669::1::::<><><>0<>0<>cd6655f23b867b3bb075727079bbfede<>res://.godot/imported/CardIcon.png-e79780d677eddacfef65e9e930a28874.ctex::
 card_pickup.gd::GDScript::5561691099294621705::1796010557::0::1::::<>Area2D<><>0<>0<><>::
 card_pickup.tscn::PackedScene::2504183131689984726::1796010557::0::1::::<><><>0<>0<><>::uid://clieifimlekpt::::res://card_pickup.gd<>uid://cldqekh0wyw71::::res://CardIcon.png
@@ -10,7 +10,7 @@ GameOver_card.png::CompressedTexture2D::8135911374225384339::1795992628::1795992
 icon.svg::CompressedTexture2D::5257175247942339948::1793829611::1795992229::1::::<><><>0<>0<>99a5c5e03e52ca7adbcc6f3572be33a7<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 IMG_0069.png::CompressedTexture2D::8598012992526383439::1793829611::1793829638::1::::<><><>0<>0<>7dcfd8689a43d1be906ff1bf220452a3<>res://.godot/imported/IMG_0069.png-367143cc3f7e243fcbaa1545f67841de.ctex::
 launcher.gd::GDScript::4593867095666808230::1795036749::0::1::::<>RigidBody2D<><>0<>0<><>::
-level.gd::GDScript::9154423340169517267::1796016340::0::1::::<>Node2D<><>0<>0<><>::
+level.gd::GDScript::9154423340169517267::1796023709::0::1::::<>Node2D<><>0<>0<><>::
 level.tscn::PackedScene::4052237803677726787::1796016340::0::1::::<><><>0<>0<><>::uid://d3oqari8wbkbb::::res://level.gd<>uid://cemfvpu6fuoge::::res://Assets/FieldTextures/Bumper_internal.png<>uid://cr3dx3vr4j3w5::::res://Assets/FieldTextures/Bumper.png<>uid://5adapfc6lmd6::::res://flippers.tscn<>uid://ca8w0rsmr4slw::::res://pinball.tscn<>uid://b6pkk42c4pey5::::res://launcher.gd<>uid://b7cf5ntvdk2hq::::res://Assets/Audio/SFX/Bumper.mp3<>uid://ci4870rdbv1w2::::res://Pinball.png<>uid://duq7autw1iu2j::::res://IMG_0069.png<>uid://s3glmuwukxho::::res://Untitled_Artwork 46 copy 4.png<>uid://dn6djibnwr08f::::res://GameOver_card.png<>uid://b8uwx5esqh475::::res://Pinball_icon.png<>uid://bfbpihvi30hw4::::res://Assets/CardTextures/FusionDouglasFront.png<>uid://62w7t1dmemvr::::res://Assets/Audio/Music/The Path of the Goblin King.mp3<>uid://b0oyq8iu8smo7::::res://Assets/Audio/Music/The Path of the Goblin King v2.mp3
 pinball.gd::GDScript::6869895152971470256::1796005153::0::1::::<>RigidBody2D<><>0<>0<><>::
 Pinball.png::CompressedTexture2D::5396281217008372167::1793829611::1793829638::1::::<><><>0<>0<>e701a4494460537ad70b0419594479d5<>res://.godot/imported/Pinball.png-22c2ac9b5d9fc4e5cf8ceeec82def468.ctex::
@@ -37,12 +37,12 @@ Untitled_Artwork 47.png::CompressedTexture2D::4842874036125440531::1794432102::1
 Untitled_Artwork 48.png::CompressedTexture2D::2862774725640094502::1795992484::1795992559::1::::<><><>0<>0<>b1e4ef00695f6617a630361559c016ed<>res://.godot/imported/Untitled_Artwork 48.png-676ac06f2fadaa6ef3d192d77ecddb1d.ctex::
 Untitled_Artwork 49.png::CompressedTexture2D::6961254421113272914::1795752690::1795752692::1::::<><><>0<>0<>1d89ee69b7253a4cb92837820b863210<>res://.godot/imported/Untitled_Artwork 49.png-a3afe146b810bfe3d5637d84d6e95326.ctex::
 Untitled_Artwork 50.png::CompressedTexture2D::7278559437188692577::1795997138::1795997138::1::::<><><>0<>0<>ec9adc7e05ba826356c8d9bca83e5207<>res://.godot/imported/Untitled_Artwork 50.png-345d921efa54009b2da90872f57003d5.ctex::
-::res://Assets/::1796016583
-::res://Assets/Audio/::1796016705
+::res://Assets/::1796017213
+::res://Assets/Audio/::1796017213
 ::res://Assets/Audio/Music/::1796016250
 The Path of the Goblin King v2.mp3::AudioStreamMP3::4171530590312140492::1796016197::1796016231::1::::<><><>0<>0<>b6a61c980fd14a0b3ebda677ac5b27e5<>res://.godot/imported/The Path of the Goblin King v2.mp3-9cbc9c5b5a4ad6ea53bf85bcb27db0e4.mp3str::
 The Path of the Goblin King.mp3::AudioStreamMP3::2232986309645518411::1796016172::1796016231::1::::<><><>0<>0<>a568e1cdea99b90f35785b302364f771<>res://.godot/imported/The Path of the Goblin King.mp3-04216a5b99aea9c2f5526c685197d266.mp3str::
-::res://Assets/Audio/SFX/::1796017208
+::res://Assets/Audio/SFX/::1796023613
 boom.mp3::AudioStreamMP3::2830138862148424605::1796016565::1796016576::1::::<><><>0<>0<>71a3ad019192464d66031e4ef169077a<>res://.godot/imported/boom.mp3-26cdea3b187578bdf418dbf22f7cd0ee.mp3str::
 Bumper.mp3::AudioStreamMP3::4636950307512649290::1796016004::1796016012::1::::<><><>0<>0<>ae0cba3ed024d0d4f667c750bfbf513e<>res://.godot/imported/Bumper.mp3-d95db44ceebc44cf4c4f6ff057401ff1.mp3str::
 Flipper.mp3::AudioStreamMP3::2099543940765698830::1796015257::1796015560::1::::<><><>0<>0<>cadb9270dfdd0052af96aed22018229c<>res://.godot/imported/Flipper.mp3-52a1d1702b5fe54b38082006e7d89d3c.mp3str::
@@ -67,13 +67,13 @@ card_template.gd::GDScript::4455035620608871909::1796008719::0::1::::<>TextureRe
 card_template.tscn::PackedScene::7141106709063500725::1795996670::0::1::::<><><>0<>0<><>::uid://b4qb1ymnsuvfh::::res://card_template.gd
 FusionDouglasCard.gd::GDScript::7535492668602333245::1796010789::0::1::::<>TextureRect<><>0<>0<><>::
 FusionDouglasCard.tscn::PackedScene::8352843687840583252::1796010712::0::1::::<><><>0<>0<><>::uid://bfbpihvi30hw4::::res://Assets/CardTextures/FusionDouglasFront.png<>uid://dfmip0tv8eg50::::res://Cards/FusionDouglasCard.gd
-::res://Goblins/::1796016734
-ArmorPeon.tscn::PackedScene::5066502400794157552::1795997140::0::1::::<><><>0<>0<><>::uid://dmlrkw27xag88::::res://Goblins/armor_peon.gd<>uid://sqcsmvqu163w::::res://Untitled_Artwork 42.png<>uid://c6gc3w2vxnv3o::::res://Untitled_Artwork 49.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://cdcweijrugpia::::res://Assets/FieldTextures/Untitled_Artwork 46.png<>uid://dbx12s7wug6jd::::res://Untitled_Artwork 50.png
-armor_peon.gd::GDScript::8025287575554527947::1796011042::0::1::::<>AnimatableBody2D<><>0<>0<><>::
-BoomPeon.tscn::PackedScene::3888761879074897816::1796016598::0::1::::<><><>0<>0<><>::uid://b0qlrmj2uwdjq::::res://Goblins/boom_peon.gd<>uid://b55xr6qvwqghc::::res://Untitled_Artwork 46 copy.png<>uid://pofjw6aakcbx::::res://Untitled_Artwork 46 copy2.png<>uid://c05f7qne4ywjr::::res://Untitled_Artwork 47 copy.png<>uid://dlutga63tayc8::::res://Untitled_Artwork 46.png<>uid://cann7poshe3se::::res://Untitled_Artwork 42 copy.png<>uid://ca86osteiu2u6::::res://Untitled_Artwork 47.png<>uid://bgk68dpieysav::::res://Assets/Audio/SFX/boom.mp3
+::res://Goblins/::1796017313
+ArmorPeon.tscn::PackedScene::5066502400794157552::1796017310::0::1::::<><><>0<>0<><>::uid://dmlrkw27xag88::::res://Goblins/armor_peon.gd<>uid://sqcsmvqu163w::::res://Untitled_Artwork 42.png<>uid://c6gc3w2vxnv3o::::res://Untitled_Artwork 49.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://cdcweijrugpia::::res://Assets/FieldTextures/Untitled_Artwork 46.png<>uid://dbx12s7wug6jd::::res://Untitled_Artwork 50.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3
+armor_peon.gd::GDScript::8025287575554527947::1796017278::0::1::::<>AnimatableBody2D<><>0<>0<><>::
+BoomPeon.tscn::PackedScene::3888761879074897816::1796017278::0::1::::<><><>0<>0<><>::uid://b0qlrmj2uwdjq::::res://Goblins/boom_peon.gd<>uid://b55xr6qvwqghc::::res://Untitled_Artwork 46 copy.png<>uid://pofjw6aakcbx::::res://Untitled_Artwork 46 copy2.png<>uid://c05f7qne4ywjr::::res://Untitled_Artwork 47 copy.png<>uid://dlutga63tayc8::::res://Untitled_Artwork 46.png<>uid://cann7poshe3se::::res://Untitled_Artwork 42 copy.png<>uid://ca86osteiu2u6::::res://Untitled_Artwork 47.png<>uid://bgk68dpieysav::::res://Assets/Audio/SFX/boom.mp3
 boom_peon.gd::GDScript::4174870709563474526::1796016731::0::1::::<>AnimatableBody2D<><>0<>0<><>::
-peon.gd::GDScript::7088477428344771932::1796016340::0::1::::<>AnimatableBody2D<><>0<>0<><>::
-peon.tscn::PackedScene::8279004912878759787::1795996716::0::1::::<><><>0<>0<><>::uid://c78ygm4v0qwau::::res://peon.gd<>uid://cger0aafyu05i::::res://Assets/GoblinTextures/Peon_Walk1.png<>uid://cx37na05qwmb8::::res://Assets/GoblinTextures/Peon_Walk2.png<>uid://5254uxphjvgx::::res://Untitled_Artwork 46 copy 3.png<>uid://bvga1fvorf35g::::res://Untitled_Artwork 42 copy 3.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png
+peon.gd::GDScript::7088477428344771932::1796017278::0::1::::<>AnimatableBody2D<><>0<>0<><>::
+peon.tscn::PackedScene::8279004912878759787::1796017310::0::1::::<><><>0<>0<><>::uid://c78ygm4v0qwau::::res://Goblins/peon.gd<>uid://cger0aafyu05i::::res://Assets/GoblinTextures/Peon_Walk1.png<>uid://cx37na05qwmb8::::res://Assets/GoblinTextures/Peon_Walk2.png<>uid://5254uxphjvgx::::res://Untitled_Artwork 46 copy 3.png<>uid://bvga1fvorf35g::::res://Untitled_Artwork 42 copy 3.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3
 ::res://PowerUps/::1796002851
 multi_ball.gd::GDScript::122530323763921810::1796002848::0::1::::<>Area2D<><>0<>0<><>::
 multi_ball.tscn::PackedScene::7804785724965160783::1796000325::0::1::::<><><>0<>0<><>::uid://b0mb6l4ywwbi::::res://PowerUps/multi_ball.gd<>uid://d2un7i5c0afeb::::res://Assets/PowerUpTextures/MultiBallPickup.png

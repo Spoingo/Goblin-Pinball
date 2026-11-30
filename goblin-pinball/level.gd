@@ -56,11 +56,11 @@ var GameOver = false
 	],
 	
 	[
-	[armor_peon,Vector2(332,240)],
-	[armor_peon,Vector2(716,240)],
-	[armor_peon,Vector2(332,450)],
-	[armor_peon,Vector2(716,450)],
-	[armor_peon,Vector2(535,337)]
+	[peon,Vector2(332,240)],
+	[peon,Vector2(716,240)],
+	[peon,Vector2(332,450)],
+	[peon,Vector2(716,450)],
+	[peon,Vector2(535,337)]
 	],
 	
 	[
@@ -85,9 +85,13 @@ var GameOver = false
 	[peon,Vector2(385,295)],
 	[peon,Vector2(700,295)],
 	[peon,Vector2(385,450)],
-	[peon,Vector2(700,450)],
-	[peon,Vector2(785,535)],
-	[peon,Vector2(325,535)]
+	[peon,Vector2(700,450)]
+	],
+	
+	[
+	[boom_peon,Vector2(535,450)],
+	[boom_peon,Vector2(332,337)],
+	[boom_peon,Vector2(716,337)]
 	],
 ]
 
@@ -292,8 +296,8 @@ func _on_play_button_pressed() -> void:
 		$UI/MenuOverlay.visible = false
 		game_started = true
 	
-	$MenuMusic.stop()
-	$GameMusic.play()
+		$MenuMusic.stop()
+		$GameMusic.play()
 	#spawn_wave()
 
 
@@ -318,6 +322,8 @@ func _on_play_again_button_pressed() -> void:
 	new_ball()
 	game_started = true
 	GameOver = false
+	$MenuMusic.stop()
+	$GameMusic.play()
 	#spawn_wave()
 
 func pickup_card():
