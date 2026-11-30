@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://bxy6084lormh4"]
 
 [ext_resource type="Script" uid="uid://d3oqari8wbkbb" path="res://level.gd" id="1_1ainy"]
-[ext_resource type="Texture2D" uid="uid://cemfvpu6fuoge" path="res://Assets/Bumper_internal.png" id="2_km5ld"]
-[ext_resource type="Texture2D" uid="uid://cr3dx3vr4j3w5" path="res://Assets/Bumper.png" id="2_n6hdu"]
+[ext_resource type="Texture2D" uid="uid://cemfvpu6fuoge" path="res://Assets/FieldTextures/Bumper_internal.png" id="2_km5ld"]
+[ext_resource type="Texture2D" uid="uid://cr3dx3vr4j3w5" path="res://Assets/FieldTextures/Bumper.png" id="2_n6hdu"]
 [ext_resource type="PackedScene" uid="uid://5adapfc6lmd6" path="res://flippers.tscn" id="2_vonw3"]
 [ext_resource type="PackedScene" uid="uid://ca8w0rsmr4slw" path="res://pinball.tscn" id="3_0b4ue"]
 [ext_resource type="Script" uid="uid://b6pkk42c4pey5" path="res://launcher.gd" id="4_0b4ue"]
 [ext_resource type="Texture2D" uid="uid://ci4870rdbv1w2" path="res://Pinball.png" id="8_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://duq7autw1iu2j" path="res://IMG_0069.png" id="8_km5ld"]
 [ext_resource type="Texture2D" uid="uid://s3glmuwukxho" path="res://Untitled_Artwork 46 copy 4.png" id="9_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://dn6djibnwr08f" path="res://GameOver_card.png" id="10_2orkt"]
 [ext_resource type="Texture2D" uid="uid://b8uwx5esqh475" path="res://Pinball_icon.png" id="10_8cye3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vdxpe"]
@@ -351,6 +352,8 @@ color = Color(0.32156864, 0.15686275, 0.09411765, 1)
 [node name="Enemies" type="Node2D" parent="." unique_id=1104772433]
 y_sort_enabled = true
 
+[node name="PowerUps" type="Node2D" parent="." unique_id=1049161320]
+
 [node name="wipe" type="Timer" parent="." unique_id=953935172]
 one_shot = true
 
@@ -417,9 +420,9 @@ theme_override_constants/separation = 20
 
 [node name="TextureRect" type="TextureRect" parent="UI/GameOverMenu" unique_id=645484108]
 layout_mode = 2
-texture = ExtResource("9_i2t4f")
+texture = ExtResource("10_2orkt")
 
-[node name="PlayButton" type="Button" parent="UI/GameOverMenu" unique_id=1950537447]
+[node name="PlayAgainButton" type="Button" parent="UI/GameOverMenu" unique_id=1950537447]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 72
@@ -445,21 +448,25 @@ anchor_left = 0.75
 anchor_right = 0.8
 offset_right = 128.0
 offset_bottom = 128.0
+size_flags_vertical = 3
 
 [node name="GoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=22986897]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/h_separation = -100
-theme_override_constants/v_separation = -84
+theme_override_constants/v_separation = -50
 
 [node name="ArmorGoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=1868314426]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/h_separation = -100
-theme_override_constants/v_separation = -84
+theme_override_constants/v_separation = -50
 
 [node name="BoomGoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=1634132632]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/h_separation = -100
-theme_override_constants/v_separation = -84
+theme_override_constants/v_separation = -50
 
 [node name="BallsLeft" type="HBoxContainer" parent="UI" unique_id=1421197868]
 anchors_preset = -1
@@ -520,6 +527,39 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_8cye3")
 
+[node name="CardMenu" type="VBoxContainer" parent="UI" unique_id=530584594]
+visible = false
+offset_left = 351.0
+offset_top = 8.0
+offset_right = 721.0
+offset_bottom = 84.0
+
+[node name="Label" type="Label" parent="UI/CardMenu" unique_id=1048518626]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Blinsball Cards"
+
+[node name="Cards" type="GridContainer" parent="UI/CardMenu" unique_id=789477523]
+layout_mode = 2
+columns = 8
+
+[node name="CardBackButton" type="Button" parent="UI" unique_id=452050302]
+visible = false
+offset_left = 449.0
+offset_top = 836.0
+offset_right = 621.0
+offset_bottom = 943.0
+theme_override_font_sizes/font_size = 72
+text = "back"
+
+[node name="CardOverlay" type="VBoxContainer" parent="UI" unique_id=2023644954]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/CardOverlay" unique_id=430289164]
+layout_mode = 2
+
 [connection signal="body_entered" from="LBumper" to="." method="_on_Lbumper_body_entered"]
 [connection signal="body_entered" from="RBumper" to="." method="_on_Rbumper_body_entered"]
 [connection signal="timeout" from="LaunchBlock/Timer" to="." method="_on_timer_timeout"]
@@ -528,3 +568,7 @@ texture = ExtResource("10_8cye3")
 [connection signal="timeout" from="CenterRiser/RiserTimer" to="." method="_on_riser_timer_timeout"]
 [connection signal="timeout" from="wipe" to="." method="_on_wipe_timeout"]
 [connection signal="pressed" from="UI/MenuOverlay/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/MenuOverlay/CardsButton" to="." method="_on_cards_button_pressed"]
+[connection signal="pressed" from="UI/GameOverMenu/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="UI/GameOverMenu/CardsButton" to="." method="_on_cards_button_pressed"]
+[connection signal="pressed" from="UI/CardBackButton" to="." method="_on_card_back_button_pressed"]

@@ -1,10 +1,12 @@
 extends Node2D
 
-@onready var pinball = find_child("Pinball")
+
+var pinballs = []
+
 
 @onready var pinball_y_location = 0
 
-var wave = 1
+var wave = 0
 
 var wiping_screen = false
 var wipe_point = 0
@@ -16,10 +18,12 @@ var game_started = false
 
 var balls_left = 2
 
+var GameOver = false
 
-@onready var peon = preload("res://peon.tscn")
-@onready var armor_peon = preload("res://ArmorPeon.tscn")
-@onready var boom_peon = preload("res://BoomPeon.tscn")
+
+@onready var peon = preload("res://Goblins/peon.tscn")
+@onready var armor_peon = preload("res://Goblins/ArmorPeon.tscn")
+@onready var boom_peon = preload("res://Goblins/BoomPeon.tscn")
 
 
 @onready var dead_peon_sprite = preload("res://Untitled_Artwork 47 copy 2.png")
@@ -27,8 +31,64 @@ var balls_left = 2
 @onready var dead_boom_sprite = preload("res://Untitled_Artwork 46 copy 6.png")
 
 
+@onready var waves = [
+	
+	[
+	#[nodepath,position]
+	[armor_peon,Vector2(390,425)],
+	[armor_peon,Vector2(670,425)],
+	[peon,Vector2(300,240)],
+	[peon,Vector2(530,240)],
+	[peon,Vector2(760,240)]
+	],
+	
+	[
+	[peon,Vector2(390,450)],
+	[peon,Vector2(670,450)],
+	[peon,Vector2(250,240)],
+	[boom_peon,Vector2(515,240)],
+	[peon,Vector2(810,240)]
+	],
+	
+	[
+	[armor_peon,Vector2(332,240)],
+	[armor_peon,Vector2(716,240)],
+	[armor_peon,Vector2(332,450)],
+	[armor_peon,Vector2(716,450)],
+	[armor_peon,Vector2(535,337)]
+	],
+	
+	[
+	[boom_peon,Vector2(535,240)],
+	[peon,Vector2(535,450)],
+	[armor_peon,Vector2(332,450)],
+	[armor_peon,Vector2(716,450)]
+	],
+	
+	[
+	[armor_peon,Vector2(332,240)],
+	[armor_peon,Vector2(716,240)],
+	[armor_peon,Vector2(332,450)],
+	[armor_peon,Vector2(716,450)],
+	[armor_peon,Vector2(535,337)]
+	],
+	
+	[
+	[boom_peon,Vector2(535,395)],
+	[peon,Vector2(535,535)],
+	[peon,Vector2(535,240)],
+	[peon,Vector2(385,295)],
+	[peon,Vector2(700,295)],
+	[peon,Vector2(385,450)],
+	[peon,Vector2(700,450)],
+	[peon,Vector2(785,535)],
+	[peon,Vector2(325,535)]
+	],
+]
+
 func _process(delta: float) -> void:
-	pinball_y_location = pinball.global_position.y + 45
+	if pinballs.size() != 0:
+		pinball_y_location = pinballs[0].global_position.y + 45
 	if ball_in_launcher:
 		$LaunchDetect.monitoring = true
 		$LaunchBlock.rotation_degrees = -90
@@ -58,7 +118,7 @@ func _on_timer_timeout() -> void:
 
 
 func _on_launch_detect_body_entered(body: Node2D) -> void:
-	if body == pinball:
+	if body in pinballs:
 		ball_in_launcher = false
 		$LaunchBlock.rotation_degrees = -46
 		$LaunchBlock2.rotation_degrees = -134
@@ -70,7 +130,7 @@ func _on_launch_detect_body_entered(body: Node2D) -> void:
 
 
 func _on_Lbumper_body_entered(body: Node2D) -> void:
-	if body == pinball:
+	if body in pinballs:
 		
 		var bounce_strength = 1500.0
 		var push_dir = Vector2(0, 1).rotated($LBumper/CollisionShape2D.global_rotation).normalized()
@@ -91,7 +151,7 @@ func _on_Lbumper_body_entered(body: Node2D) -> void:
 
 
 func _on_Rbumper_body_entered(body: Node2D) -> void:
-	if body == pinball:
+	if body in pinballs:
 		
 		var bounce_strength = 1500.0
 		var push_dir = Vector2(0, 1).rotated($RBumper/CollisionShape2D.global_rotation).normalized()
@@ -115,6 +175,12 @@ func spring_compression(amount: float) -> void:
 		roundi(lerpf(-117, -200, clampf(amount, 0.0, 1.0)))
 	)
 
+func add_ball():
+	for ball in $UI/BallsLeft.get_children():
+		if !ball.visible:
+			ball.visible = true
+			break
+	balls_left += 1
 
 func new_ball():
 	if balls_left >= 1:
@@ -123,7 +189,6 @@ func new_ball():
 				ball.visible = false
 				break
 		var ball = load("res://pinball.tscn").instantiate()
-		pinball = ball
 		ball.global_position = Vector2(1035,990)
 		ball_in_launcher = true
 		add_child(ball)
@@ -132,7 +197,9 @@ func new_ball():
 		game_over()
 
 func game_over():
-	queue_free()
+	$UI/GameOverMenu.visible = true
+	game_started = false
+	GameOver = true
 
 func _on_riser_timer_timeout() -> void:
 	$CenterRiser.position.y = 1847
@@ -160,31 +227,15 @@ func spawn_wave():
 			[peon,Vector2(380,300)],
 			[peon,Vector2(690,300)]
 		]
-	if wave == 2:
-		wave_spawns = [
-			#[nodepath,position]
-			[armor_peon,Vector2(390,425)],
-			[armor_peon,Vector2(670,425)],
-			[peon,Vector2(300,240)],
-			[peon,Vector2(530,240)],
-			[peon,Vector2(760,240)]
-		]
-	if wave == 3:
-		wave_spawns = [
-			#[nodepath,position]
-			[armor_peon,Vector2(390,450)],
-			[armor_peon,Vector2(670,450)],
-			[armor_peon,Vector2(250,240)],
-			[boom_peon,Vector2(515,240)],
-			[armor_peon,Vector2(810,240)]
-		]
+	else:
+		wave_spawns = waves.pick_random()
 	enemy_count += wave_spawns.size()
 	
 	for enemy in wave_spawns:
 		var enemy_spawn = enemy[0].instantiate()
 		enemy_spawn.spawn_position = enemy[1]
 		enemy_spawn.position = enemy[1]
-		enemy_spawn.position.y = -4
+		enemy_spawn.position.y = -enemy[1].y/2
 		$Enemies.add_child(enemy_spawn)
 	
 
@@ -207,6 +258,50 @@ func _on_wipe_timeout() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	if GameOver:
+		_on_play_again_button_pressed()
+	else:
+		$UI/MenuOverlay.visible = false
+		game_started = true
+	#spawn_wave()
+
+
+func _on_play_again_button_pressed() -> void:
+	$UI/GameOverMenu.visible = false
 	$UI/MenuOverlay.visible = false
+	for enemy in $Enemies.get_children():
+		enemy.queue_free()
+	for powerup in $PowerUps.get_children():
+		powerup.queue_free()
+	for sprite in $UI/VBoxContainer/ArmorGoblinCorpses.get_children():
+		sprite.queue_free()
+	for sprite in $UI/VBoxContainer/BoomGoblinCorpses.get_children():
+		sprite.queue_free()
+	for sprite in $UI/VBoxContainer/GoblinCorpses.get_children():
+		sprite.queue_free()
+	wave = 0
+	enemy_count = 0
+	var new_balls = 3
+	for ball in new_balls:
+		add_ball()
+	new_ball()
 	game_started = true
-	spawn_wave()
+	GameOver = false
+	#spawn_wave()
+
+
+func _on_cards_button_pressed() -> void:
+	$UI/GameOverMenu.visible = false
+	$UI/MenuOverlay.visible = false
+	$UI/CardMenu.visible = true
+	$UI/CardBackButton.visible = true
+	
+
+
+func _on_card_back_button_pressed() -> void:
+	if $UI/CardOverlay.visible:
+		$UI/CardOverlay.visible = false
+	else:
+		$UI/MenuOverlay.visible = true
+		$UI/CardMenu.visible = false
+		$UI/CardBackButton.visible = false

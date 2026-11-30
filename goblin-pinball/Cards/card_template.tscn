@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c80g8px2f2te0"]
+
+[ext_resource type="Script" uid="uid://b4qb1ymnsuvfh" path="res://Cards/card_template.gd" id="1_aec3p"]
+
+[node name="CardTemplate" type="TextureRect" unique_id=1372660500]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_aec3p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1070761117]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=553946504]
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

@@ -1,6 +1,11 @@
-res://level.tscn
-res://flippers.tscn
 res://level.gd
-res://armor_peon.gd
-res://boom_peon.gd
-res://peon.gd
+res://Goblins/armor_peon.gd
+res://Goblins/boom_peon.gd
+res://Goblins/peon.gd
+res://Goblins/ArmorPeon.tscn
+res://level.tscn
+res://PowerUps/OneUp.tscn
+res://PowerUps/multi_ball.tscn
+res://PowerUps/one_up.tscn
+res://PowerUps/multi_ball.gd
+res://PowerUps/one_up.gd
