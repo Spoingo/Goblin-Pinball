@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796034811
+::res://::1796087645
 CardIcon.png::CompressedTexture2D::5552090932940007858::1796008610::1796008669::1::::<><><>0<>0<>cd6655f23b867b3bb075727079bbfede<>res://.godot/imported/CardIcon.png-e79780d677eddacfef65e9e930a28874.ctex::
 card_pickup.gd::GDScript::5561691099294621705::1796010557::0::1::::<>Area2D<><>0<>0<><>::
 card_pickup.tscn::PackedScene::2504183131689984726::1796010557::0::1::::<><><>0<>0<><>::uid://clieifimlekpt::::res://card_pickup.gd<>uid://cldqekh0wyw71::::res://CardIcon.png
@@ -8,13 +8,14 @@ flippers.gd::GDScript::5553394827304302834::1796015718::0::1::::<>Node2D<><>0<>0
 flippers.tscn::PackedScene::2105848255826288765::1796016824::0::1::::<><><>0<>0<><>::uid://cledupjga0sgw::::res://flippers.gd<>uid://dc71kx25vbqga::::res://Assets/FieldTextures/Flipper.png<>uid://46bgglv7v0mk::::res://Assets/Audio/SFX/Flipper.mp3
 GameOver_card.png::CompressedTexture2D::8135911374225384339::1795992628::1795992629::1::::<><><>0<>0<>2cd3e88eb57a5cd2ab453d9be8a0966d<>res://.godot/imported/GameOver_card.png-379313577682c4308244ebcd4c5d9d1d.ctex::
 icon.svg::CompressedTexture2D::5257175247942339948::1793829611::1795992229::1::::<><><>0<>0<>99a5c5e03e52ca7adbcc6f3572be33a7<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+IMG_0044 8.png::CompressedTexture2D::3646741874969940773::1796079928::1796079952::1::::<><><>0<>0<>c6d11fe966938270c939db6d069a1d43<>res://.godot/imported/IMG_0044 8.png-8be57a64c015ca40fffb9dec5f4c8db0.ctex::
 IMG_0069.png::CompressedTexture2D::8598012992526383439::1793829611::1793829638::1::::<><><>0<>0<>7dcfd8689a43d1be906ff1bf220452a3<>res://.godot/imported/IMG_0069.png-367143cc3f7e243fcbaa1545f67841de.ctex::
-launcher.gd::GDScript::4593867095666808230::1795036749::0::1::::<>RigidBody2D<><>0<>0<><>::
-level.gd::GDScript::9154423340169517267::1796023709::0::1::::<>Node2D<><>0<>0<><>::
-level.tscn::PackedScene::4052237803677726787::1796016340::0::1::::<><><>0<>0<><>::uid://d3oqari8wbkbb::::res://level.gd<>uid://cemfvpu6fuoge::::res://Assets/FieldTextures/Bumper_internal.png<>uid://cr3dx3vr4j3w5::::res://Assets/FieldTextures/Bumper.png<>uid://5adapfc6lmd6::::res://flippers.tscn<>uid://ca8w0rsmr4slw::::res://pinball.tscn<>uid://b6pkk42c4pey5::::res://launcher.gd<>uid://b7cf5ntvdk2hq::::res://Assets/Audio/SFX/Bumper.mp3<>uid://ci4870rdbv1w2::::res://Pinball.png<>uid://duq7autw1iu2j::::res://IMG_0069.png<>uid://s3glmuwukxho::::res://Untitled_Artwork 46 copy 4.png<>uid://dn6djibnwr08f::::res://GameOver_card.png<>uid://b8uwx5esqh475::::res://Pinball_icon.png<>uid://bfbpihvi30hw4::::res://Assets/CardTextures/FusionDouglasFront.png<>uid://62w7t1dmemvr::::res://Assets/Audio/Music/The Path of the Goblin King.mp3<>uid://b0oyq8iu8smo7::::res://Assets/Audio/Music/The Path of the Goblin King v2.mp3
+launcher.gd::GDScript::4593867095666808230::1796082914::0::1::::<>RigidBody2D<><>0<>0<><>::
+level.gd::GDScript::9154423340169517267::1796082421::0::1::::<>Node2D<><>0<>0<><>::
+level.tscn::PackedScene::4052237803677726787::1796034833::0::1::::<><><>0<>0<><>::uid://d3oqari8wbkbb::::res://level.gd<>uid://cemfvpu6fuoge::::res://Assets/FieldTextures/Bumper_internal.png<>uid://cr3dx3vr4j3w5::::res://Assets/FieldTextures/Bumper.png<>uid://5adapfc6lmd6::::res://flippers.tscn<>uid://ca8w0rsmr4slw::::res://pinball.tscn<>uid://b6pkk42c4pey5::::res://launcher.gd<>uid://b7cf5ntvdk2hq::::res://Assets/Audio/SFX/Bumper.mp3<>uid://ci4870rdbv1w2::::res://Pinball.png<>uid://duq7autw1iu2j::::res://IMG_0069.png<>uid://s3glmuwukxho::::res://Untitled_Artwork 46 copy 4.png<>uid://dn6djibnwr08f::::res://GameOver_card.png<>uid://b8uwx5esqh475::::res://Pinball_icon.png<>uid://bfbpihvi30hw4::::res://Assets/CardTextures/FusionDouglasFront.png<>uid://62w7t1dmemvr::::res://Assets/Audio/Music/The Path of the Goblin King.mp3<>uid://b0oyq8iu8smo7::::res://Assets/Audio/Music/The Path of the Goblin King v2.mp3
 pinball.gd::GDScript::6869895152971470256::1796005153::0::1::::<>RigidBody2D<><>0<>0<><>::
 Pinball.png::CompressedTexture2D::5396281217008372167::1793829611::1793829638::1::::<><><>0<>0<>e701a4494460537ad70b0419594479d5<>res://.godot/imported/Pinball.png-22c2ac9b5d9fc4e5cf8ceeec82def468.ctex::
-pinball.tscn::PackedScene::4842347173231195084::1794005042::0::1::::<><><>0<>0<><>::uid://c443f05wpcse7::::res://pinball.gd<>uid://ci4870rdbv1w2::::res://Pinball.png
+pinball.tscn::PackedScene::4842347173231195084::1796082032::0::1::::<><><>0<>0<><>::uid://c443f05wpcse7::::res://pinball.gd<>uid://ci4870rdbv1w2::::res://Pinball.png
 Pinball_icon.png::CompressedTexture2D::4745318508649290826::1795753881::1795753882::1::::<><><>0<>0<>3f009381134469f577030d11282bd352<>res://.godot/imported/Pinball_icon.png-8dcc0a0d8423b68132633e38ba129040.ctex::
 README.txt::TextFile::-1::1793829611::0::1::::<><><>0<>0<><>::
 Title_card.png::CompressedTexture2D::6616340393223353047::1795992288::1795992560::1::::<><><>0<>0<>be5e63e8491dc7f670f44fb85da331b1<>res://.godot/imported/Title_card.png-fa6d9ff3bb44ee12d6ae8fb9058e0b75.ctex::
@@ -37,19 +38,71 @@ Untitled_Artwork 47.png::CompressedTexture2D::4842874036125440531::1794432102::1
 Untitled_Artwork 48.png::CompressedTexture2D::2862774725640094502::1795992484::1795992559::1::::<><><>0<>0<>b1e4ef00695f6617a630361559c016ed<>res://.godot/imported/Untitled_Artwork 48.png-676ac06f2fadaa6ef3d192d77ecddb1d.ctex::
 Untitled_Artwork 49.png::CompressedTexture2D::6961254421113272914::1795752690::1795752692::1::::<><><>0<>0<>1d89ee69b7253a4cb92837820b863210<>res://.godot/imported/Untitled_Artwork 49.png-a3afe146b810bfe3d5637d84d6e95326.ctex::
 Untitled_Artwork 50.png::CompressedTexture2D::7278559437188692577::1795997138::1795997138::1::::<><><>0<>0<>ec9adc7e05ba826356c8d9bca83e5207<>res://.godot/imported/Untitled_Artwork 50.png-345d921efa54009b2da90872f57003d5.ctex::
-::res://Assets/::1796017213
-::res://Assets/Audio/::1796017213
+::res://Assets/::1796087638
+::res://Assets/Audio/::1796087638
 ::res://Assets/Audio/Music/::1796016250
 The Path of the Goblin King v2.mp3::AudioStreamMP3::4171530590312140492::1796016197::1796016231::1::::<><><>0<>0<>b6a61c980fd14a0b3ebda677ac5b27e5<>res://.godot/imported/The Path of the Goblin King v2.mp3-9cbc9c5b5a4ad6ea53bf85bcb27db0e4.mp3str::
 The Path of the Goblin King.mp3::AudioStreamMP3::2232986309645518411::1796016172::1796016231::1::::<><><>0<>0<>a568e1cdea99b90f35785b302364f771<>res://.godot/imported/The Path of the Goblin King.mp3-04216a5b99aea9c2f5526c685197d266.mp3str::
-::res://Assets/Audio/SFX/::1796023613
+::res://Assets/Audio/SFX/::1796087638
 boom.mp3::AudioStreamMP3::2830138862148424605::1796016565::1796016576::1::::<><><>0<>0<>71a3ad019192464d66031e4ef169077a<>res://.godot/imported/boom.mp3-26cdea3b187578bdf418dbf22f7cd0ee.mp3str::
 Bumper.mp3::AudioStreamMP3::4636950307512649290::1796016004::1796016012::1::::<><><>0<>0<>ae0cba3ed024d0d4f667c750bfbf513e<>res://.godot/imported/Bumper.mp3-d95db44ceebc44cf4c4f6ff057401ff1.mp3str::
+Clang.mp3::AudioStreamMP3::5799068397783045264::1796081516::1796081530::1::::<><><>0<>0<>8b33e5fb67bc969435f8d9603ee576b3<>res://.godot/imported/Clang.mp3-223ebccf263b34c5fe2755243c039912.mp3str::
 Flipper.mp3::AudioStreamMP3::2099543940765698830::1796015257::1796015560::1::::<><><>0<>0<>cadb9270dfdd0052af96aed22018229c<>res://.godot/imported/Flipper.mp3-52a1d1702b5fe54b38082006e7d89d3c.mp3str::
 ignite.mp3::AudioStreamMP3::3474833000244038776::1796017197::1796017210::1::::<><><>0<>0<>d0f6cb8289cc174851fe0e11bba47563<>res://.godot/imported/ignite.mp3-1a9839a159ef7c765930420ddf6a1c6c.mp3str::
-::res://Assets/CardTextures/::1796008848
+::res://Assets/Audio/SFX/squishes/::1796087638
+squish1.mp3::AudioStreamMP3::6246842868086325655::1796087288::1796087628::1::::<><><>0<>0<>357c4779c3d09ef0c9574b2a0740c838<>res://.godot/imported/squish1.mp3-480bad6f914dc5a3011fc8d832b9bd38.mp3str::
+squish2.mp3::AudioStreamMP3::5945527961943163232::1796087305::1796087628::1::::<><><>0<>0<>44e11aeeeb872efc86756ba583fb2b70<>res://.godot/imported/squish2.mp3-fe5dc94c3670dbd55c1f3a1a9c757b0d.mp3str::
+squish3.mp3::AudioStreamMP3::594117376242376983::1796087354::1796087628::1::::<><><>0<>0<>09328967d16222c3b7e6a43a527d1f83<>res://.godot/imported/squish3.mp3-3d8eb5c6aaa1d66f0c099fec80f4cee5.mp3str::
+squish4.mp3::AudioStreamMP3::6417571121345119934::1796087375::1796087628::1::::<><><>0<>0<>11f8eb1fc6c150d6457aef393875800c<>res://.godot/imported/squish4.mp3-e2e5df156618de1e24c693747b9138e6.mp3str::
+squish5.mp3::AudioStreamMP3::2328040886521164508::1796087388::1796087628::1::::<><><>0<>0<>ac64494e40c32006d5d7c3a5f924d31e<>res://.godot/imported/squish5.mp3-23ce49f1a250563b56e7e6ca1075e241.mp3str::
+squish6.mp3::AudioStreamMP3::1721375524014139193::1796087402::1796087628::1::::<><><>0<>0<>177b9655c76e935c7822b8b7eb91c298<>res://.godot/imported/squish6.mp3-9ef4062956e385afa1b93127835bb2a8.mp3str::
+squish7.mp3::AudioStreamMP3::6066745430137156954::1796087416::1796087628::1::::<><><>0<>0<>ed8df4b682a95371ff82b21c9e1aaba9<>res://.godot/imported/squish7.mp3-b6ee157ce862bbb4d6d7d2252c08d445.mp3str::
+squish8.mp3::AudioStreamMP3::8992215567722970651::1796087444::1796087628::1::::<><><>0<>0<>e4ae8211515a893024f9bb72352c231a<>res://.godot/imported/squish8.mp3-6ff9618fca95d78fbf876ebd561e0ac7.mp3str::
+squish9.mp3::AudioStreamMP3::1256862077979662993::1796087460::1796087628::1::::<><><>0<>0<>6fcfeb991626a14a80180b27b809a35a<>res://.godot/imported/squish9.mp3-cc3ca333434bd17545db7794956ab7e8.mp3str::
+squish10.mp3::AudioStreamMP3::1583864602765104976::1796087473::1796087628::1::::<><><>0<>0<>2f405a2f43879dd3633230704ac3171d<>res://.godot/imported/squish10.mp3-fd8b8e6d2906e1400aecfe9c947be5bb.mp3str::
+squish11.mp3::AudioStreamMP3::1988506213002921582::1796087492::1796087628::1::::<><><>0<>0<>f7d47078e5f0fb8fe5a197975a23e72e<>res://.godot/imported/squish11.mp3-c10622bff886b30a5ad2c4f5586cf980.mp3str::
+squish12.mp3::AudioStreamMP3::2145213059686129682::1796087505::1796087628::1::::<><><>0<>0<>2ed1aee802c27ea82cadb690a7fc8b2a<>res://.godot/imported/squish12.mp3-1f6ffc4f1b9a973ff8eb67ac9326be08.mp3str::
+squish13.mp3::AudioStreamMP3::7037077557107465938::1796087522::1796087628::1::::<><><>0<>0<>f1a479b83c4517e14b4b674a1059cf70<>res://.godot/imported/squish13.mp3-2f03788c64f2470b61fa0ecb7a1df8eb.mp3str::
+squish14.mp3::AudioStreamMP3::5151194864625007870::1796087541::1796087628::1::::<><><>0<>0<>d2aa687e9c560247175f12b0771e5ac9<>res://.godot/imported/squish14.mp3-3e1165b49ae48167c844be4ebd0ce638.mp3str::
+squish15.mp3::AudioStreamMP3::7599161996502909964::1796087552::1796087628::1::::<><><>0<>0<>c4225db1cb725860ce4a02af442bb8b8<>res://.godot/imported/squish15.mp3-e0c7854a845ba29e11a9f5631215470f.mp3str::
+squish16.mp3::AudioStreamMP3::8623895986641659766::1796087564::1796087628::1::::<><><>0<>0<>e0754da51ec3b1442abc501e01f0e557<>res://.godot/imported/squish16.mp3-d9e785c22ad5802d7c1dd04f7f9307de.mp3str::
+squish17.mp3::AudioStreamMP3::6541857590497260132::1796087575::1796087628::1::::<><><>0<>0<>592811672d42245b4e006b96313d36ce<>res://.godot/imported/squish17.mp3-07da5d2e1977364b79c9dc2dae82ff91.mp3str::
+::res://Assets/Audio/SFX/yelps/::1796087645
+yelp1.mp3::AudioStreamMP3::6783846912399479155::1796086919::1796087645::1::::<><><>0<>0<>d737236b6a36e71c3fcce92cb569cbef<>res://.godot/imported/yelp1.mp3-bc80dafb44c819fbe5f9b236ecbb0a2b.mp3str::
+yelp2.mp3::AudioStreamMP3::7212687119838272679::1796086876::1796087645::1::::<><><>0<>0<>d179ecd19c275df8af75ac6b33dffba7<>res://.godot/imported/yelp2.mp3-7054f06dcb941e916664118f708f2253.mp3str::
+yelp3.mp3::AudioStreamMP3::7981989701017534750::1796086939::1796087645::1::::<><><>0<>0<>4db54a8ec247f2ff00a8cbd7d48bb909<>res://.godot/imported/yelp3.mp3-26fcbb910093924202f72c0f9d54ca64.mp3str::
+yelp4.mp3::AudioStreamMP3::6115991327468189512::1796086962::1796087645::1::::<><><>0<>0<>caeaea6d06f26eba4f4ca4a6c5d53f3b<>res://.godot/imported/yelp4.mp3-ca3b07aea070a3babaaad5e85e5ae04b.mp3str::
+yelp5.mp3::AudioStreamMP3::5190381519259779861::1796086979::1796087645::1::::<><><>0<>0<>c2c5f022817282d1a67ce304cedf6401<>res://.godot/imported/yelp5.mp3-0952636290d0bda89bb78770d48259f7.mp3str::
+yelp6.mp3::AudioStreamMP3::4228131198748748328::1796087003::1796087645::1::::<><><>0<>0<>63e50ed8f98b9f4d14252658d9313ea7<>res://.godot/imported/yelp6.mp3-2f1f268293ea2b123095b92a54cc2f51.mp3str::
+yelp7.mp3::AudioStreamMP3::8433552957655515757::1796087017::1796087645::1::::<><><>0<>0<>f8942c6fbe21fafcfd217d04283bbe79<>res://.godot/imported/yelp7.mp3-8e70e35241added9c4d7a2ccad3b5f4b.mp3str::
+yelp8.mp3::AudioStreamMP3::5105150081701175544::1796087041::1796087645::1::::<><><>0<>0<>cc67c0282adb1be6c8dc6d6f7b6f168c<>res://.godot/imported/yelp8.mp3-39198b9b0ef995d21537f76c093074ee.mp3str::
+yelp9.mp3::AudioStreamMP3::1427701056363353274::1796087058::1796087645::1::::<><><>0<>0<>a37d92a3a4016650b430767358316c4c<>res://.godot/imported/yelp9.mp3-6b6bf08df7e4b29c9e8643a68da7f42a.mp3str::
+yelp10.mp3::AudioStreamMP3::5845030494036388349::1796087086::1796087645::1::::<><><>0<>0<>175bacbab904ccffa21f2b9dff91366b<>res://.godot/imported/yelp10.mp3-8174e2a1f987e6ff8de53f084fa48fbf.mp3str::
+yelp11.mp3::AudioStreamMP3::8380098675680514342::1796087104::1796087645::1::::<><><>0<>0<>e3a90309d2f457ed96027d96a6dfa5f8<>res://.godot/imported/yelp11.mp3-34472b18f74e2e03c4b2d33a4dcfaf40.mp3str::
+yelp12.mp3::AudioStreamMP3::1186448079669853688::1796087188::1796087645::1::::<><><>0<>0<>6e51dd609c27ada484c0e758979dafa9<>res://.godot/imported/yelp12.mp3-af098f60ac256d6c5d4106dd112e8a95.mp3str::
+yelp13.mp3::AudioStreamMP3::8406699976684068640::1796087220::1796087645::1::::<><><>0<>0<>a9f18326a76543806ee66159e4d200c1<>res://.godot/imported/yelp13.mp3-9017d9e551b0a74de51b67e6a62aa9e1.mp3str::
+yelp14.mp3::AudioStreamMP3::4071216864333458999::1796087241::1796087645::1::::<><><>0<>0<>8d62bea76816387cd5bd96c5863b6788<>res://.godot/imported/yelp14.mp3-b8b85702aae80ece548bc93e18188fba.mp3str::
+yelp15.mp3::AudioStreamMP3::3282427679171021691::1796087168::1796087645::1::::<><><>0<>0<>7fdbbf29f24c4d094a646d6c16177091<>res://.godot/imported/yelp15.mp3-52fad579845d8e256fcb4f3a447d71c7.mp3str::
+::res://Assets/CardTextures/::1796080287
+AlexOvenKitchen_Back.png::CompressedTexture2D::5110564673006848899::1796079928::1796080261::1::::<><><>0<>0<>dc0c2b8bb642642c3e333dab5a9b5f81<>res://.godot/imported/AlexOvenKitchen_Back.png-d765db59110ba7ab111aee1a5db6f3ad.ctex::
+AlexOvenKitchen_Front.png::CompressedTexture2D::6329439853998864237::1796079928::1796080261::1::::<><><>0<>0<>c7c3628242a67e7bec36fe5de8cacdb1<>res://.godot/imported/AlexOvenKitchen_Front.png-9ef34b36b44d6922e574a65887228f2a.ctex::
+BarnstableGantry_Front.png::CompressedTexture2D::2751015930729850656::1796079928::1796080261::1::::<><><>0<>0<>f83d01f1e2b2f6ce107f48b335c78cf2<>res://.godot/imported/BarnstableGantry_Front.png-0b8f4b31e9403d74d1b46637c3a32374.ctex::
+BlipGnarly_Back.png::CompressedTexture2D::8657918538890706951::1796079928::1796080261::1::::<><><>0<>0<>120aceb0dc0025043518ca651babb325<>res://.godot/imported/BlipGnarly_Back.png-9fac5a9cbd1cefa6506691a2917cfff0.ctex::
+BlipGnarly_front.png::CompressedTexture2D::4050548423723774190::1796079928::1796080261::1::::<><><>0<>0<>3a5ed9d8a1cad0f866db548719180397<>res://.godot/imported/BlipGnarly_front.png-56a3c6d0fcdfd57fe6f90afe22b6de09.ctex::
+BoomBatty_Back.png::CompressedTexture2D::8435173003892302264::1796079928::1796080261::1::::<><><>0<>0<>c7cb7c24b5cdb278fad531195481c9d8<>res://.godot/imported/BoomBatty_Back.png-6108c0e7d4415cb739b0dd326b7addd5.ctex::
+BoomBatty_Front.png::CompressedTexture2D::6207201783404735432::1796079928::1796080261::1::::<><><>0<>0<>af6836ab287ed64d16b8614f4aa44fd9<>res://.godot/imported/BoomBatty_Front.png-8509cf90e1e494756b1f9050fe66a9c2.ctex::
 FusionDouglasBack.png::CompressedTexture2D::6807994782928561175::1796008610::1796008843::1::::<><><>0<>0<>49e2258b4254106fee50b37e00549bc4<>res://.godot/imported/FusionDouglasBack.png-6510bfb7d172c43c25409339f4a944f0.ctex::
 FusionDouglasFront.png::CompressedTexture2D::2740354721386294893::1796007795::1796008844::1::::<><><>0<>0<>56f8b38be0f5ff0c730719ea4817256f<>res://.godot/imported/FusionDouglasFront.png-b46797f373f62873bcc12fc56da2320d.ctex::
+LuckHamnemnan_Front.png::CompressedTexture2D::5971512626004388988::1796079928::1796080253::1::::<><><>0<>0<>72fba7041da11f6d82ec50b0c39d4959<>res://.godot/imported/LuckHamnemnan_Front.png-53a8de9cf903a28f0ec141f9fa3499f3.ctex::
+LuckHamnenman_Back.png::CompressedTexture2D::5443804541188794215::1796079928::1796080253::1::::<><><>0<>0<>6d8566269f8c9857d3ca90e5f0816abe<>res://.godot/imported/LuckHamnenman_Back.png-04274d6a99c3e7abd139574247796904.ctex::
+MayPower_Back.png::CompressedTexture2D::9065109494510694084::1796079928::1796080253::1::::<><><>0<>0<>ece65d85d7d17146daecfdc6d3d826ae<>res://.godot/imported/MayPower_Back.png-ecf5f2757d592d49a550a75b76f8354f.ctex::
+MayPower_Front.png::CompressedTexture2D::3968635858330842404::1796079928::1796080253::1::::<><><>0<>0<>03a1e6e45b64830f02ce0d7bc2ac8828<>res://.godot/imported/MayPower_Front.png-ee5aedf9f9ba32b80adbfa7b7a3884f5.ctex::
+PillowFort_Back.png::CompressedTexture2D::4652452911460095575::1796079928::1796080253::1::::<><><>0<>0<>3c66406e7f5116ece050f1ea15545687<>res://.godot/imported/PillowFort_Back.png-c428ee737f38b90924a4b60360a1468d.ctex::
+PillowFort_Front.png::CompressedTexture2D::7357200270883812262::1796079928::1796080253::1::::<><><>0<>0<>5a407cd9162866e8fffed182080e8de4<>res://.godot/imported/PillowFort_Front.png-3f64d3a0e825eb186aa826589939a170.ctex::
+SkipBogus_Back.png::CompressedTexture2D::1048118672870616908::1796079928::1796080275::1::::<><><>0<>0<>b9372e8bcdfe8248462d5a8d145b4dcf<>res://.godot/imported/SkipBogus_Back.png-d511814440b755d97e801af51e39718d.ctex::
+SkipBogus_Front.png::CompressedTexture2D::3372153472134448861::1796079928::1796080275::1::::<><><>0<>0<>d53df7c4c8267c9fc89fb2b2507c76f9<>res://.godot/imported/SkipBogus_Front.png-98bb800496d6c54083f754cef558f122.ctex::
+TwitchTrembles_back.png::CompressedTexture2D::3338878590561938266::1796079928::1796080283::1::::<><><>0<>0<>8ac0ca39852f6515ebe2984dcedeb7d4<>res://.godot/imported/TwitchTrembles_back.png-a4c85f3e8276838f3afae7f502a588b0.ctex::
+TwitchTrembles_Front.png::CompressedTexture2D::7786106474038840956::1796079928::1796080283::1::::<><><>0<>0<>1a72f22f34dd814db4f74b4672e35aa7<>res://.godot/imported/TwitchTrembles_Front.png-b207d8ee756a7a80e6138d4a7be07fc5.ctex::
 ::res://Assets/FieldTextures/::1795996703
 Bumper.png::CompressedTexture2D::6024079014490777970::1793829611::1795996694::1::::<><><>0<>0<>9d28ab576cee716f758d3cc145028780<>res://.godot/imported/Bumper.png-050f782270e56199cf9c923048d35b32.ctex::
 Bumper_internal.png::CompressedTexture2D::5078711181785206872::1793829611::1795996694::1::::<><><>0<>0<>9326509fa51fe10edc582f9c4826adae<>res://.godot/imported/Bumper_internal.png-058b0b45774fdc3756136684851670ff.ctex::
@@ -62,18 +115,34 @@ Peon_Walk2.png::CompressedTexture2D::6446953547269344291::1794007070::1795996680
 ::res://Assets/PowerUpTextures/::1795996756
 MultiBallPickup.png::CompressedTexture2D::9096495317353512557::1795992686::1795996753::1::::<><><>0<>0<>652897c1cf9d39dd9c790ca646ac47ab<>res://.godot/imported/MultiBallPickup.png-74497e263b88a880783f599a9339278f.ctex::
 OneUpPickup.png::CompressedTexture2D::5624784134693564412::1795992695::1795996753::1::::<><><>0<>0<>4db1b051f6cb52f70b44d34bc057c744<>res://.godot/imported/OneUpPickup.png-81cb4a009321b43bcd27820b724ab55f.ctex::
-::res://Cards/::1796010790
+::res://Cards/::1796081980
+AlexOvenKitchenCard.gd::GDScript::7675183769263323389::1796081975::0::1::::<>TextureRect<><>0<>0<><>::
+AlexOvenKitchenCard.tscn::PackedScene::7957451730389877402::1796081975::0::1::::<><><>0<>0<><>::uid://cwga7j2e8xqqf::::res://Assets/CardTextures/AlexOvenKitchen_Front.png<>uid://dhl6fjs0s7t4x::::res://Cards/AlexOvenKitchenCard.gd
+BlipGnarlyCard.gd::GDScript::4538785924506872557::1796081129::0::1::::<>TextureRect<><>0<>0<><>::
+BlipGnarlyCard.tscn::PackedScene::411914692251371332::1796081129::0::1::::<><><>0<>0<><>::uid://bxyd68rdapoty::::res://Assets/CardTextures/BlipGnarly_front.png<>uid://b5wve2b5qbyd6::::res://Cards/BlipGnarlyCard.gd
+BoomBattyCard.gd::GDScript::5233565004035189528::1796081975::0::1::::<>TextureRect<><>0<>0<><>::
+BoomBattyCard.tscn::PackedScene::2964930123631399870::1796081975::0::1::::<><><>0<>0<><>::uid://cuo2yax345jbc::::res://Assets/CardTextures/BoomBatty_Front.png<>uid://cgtgby63qgdxo::::res://Cards/BoomBattyCard.gd
 card_template.gd::GDScript::4455035620608871909::1796008719::0::1::::<>TextureRect<><>0<>0<><>::
 card_template.tscn::PackedScene::7141106709063500725::1795996670::0::1::::<><><>0<>0<><>::uid://b4qb1ymnsuvfh::::res://card_template.gd
 FusionDouglasCard.gd::GDScript::7535492668602333245::1796010789::0::1::::<>TextureRect<><>0<>0<><>::
 FusionDouglasCard.tscn::PackedScene::8352843687840583252::1796010712::0::1::::<><><>0<>0<><>::uid://bfbpihvi30hw4::::res://Assets/CardTextures/FusionDouglasFront.png<>uid://dfmip0tv8eg50::::res://Cards/FusionDouglasCard.gd
-::res://Goblins/::1796017313
-ArmorPeon.tscn::PackedScene::5066502400794157552::1796017310::0::1::::<><><>0<>0<><>::uid://dmlrkw27xag88::::res://Goblins/armor_peon.gd<>uid://sqcsmvqu163w::::res://Untitled_Artwork 42.png<>uid://c6gc3w2vxnv3o::::res://Untitled_Artwork 49.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://cdcweijrugpia::::res://Assets/FieldTextures/Untitled_Artwork 46.png<>uid://dbx12s7wug6jd::::res://Untitled_Artwork 50.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3
-armor_peon.gd::GDScript::8025287575554527947::1796017278::0::1::::<>AnimatableBody2D<><>0<>0<><>::
+LuckHamnenmanCard.gd::GDScript::9180616686631595443::1796081129::0::1::::<>TextureRect<><>0<>0<><>::
+LuckHamnenmanCard.tscn::PackedScene::5430785766925898472::1796081129::0::1::::<><><>0<>0<><>::uid://crcv68hp36og7::::res://Assets/CardTextures/LuckHamnemnan_Front.png<>uid://d32foel0ukoal::::res://Cards/LuckHamnenmanCard.gd
+MayPowerCard.gd::GDScript::4140644929700772329::1796080489::0::1::::<>TextureRect<><>0<>0<><>::
+MayPowerCard.tscn::PackedScene::5221429828830620910::1796080489::0::1::::<><><>0<>0<><>::uid://bwso3817h3xwm::::res://Assets/CardTextures/MayPower_Front.png<>uid://by8021q2egnsb::::res://Cards/MayPowerCard.gd
+PillowFortCard.gd::GDScript::3209593096551586043::1796080811::0::1::::<>TextureRect<><>0<>0<><>::
+PillowFortCard.tscn::PackedScene::5596587014188359815::1796080811::0::1::::<><><>0<>0<><>::uid://dc25apxad2k27::::res://Assets/CardTextures/PillowFort_Front.png<>uid://bly0r87p56ltr::::res://Cards/PillowFortCard.gd
+SkipBogusCard.gd::GDScript::8265066588169334931::1796080368::0::1::::<>TextureRect<><>0<>0<><>::
+SkipBogusCard.tscn::PackedScene::4855176675720442422::1796080419::0::1::::<><><>0<>0<><>::uid://bobq40rlbtybt::::res://Assets/CardTextures/SkipBogus_Front.png<>uid://dp0wo6w8cxunr::::res://Cards/SkipBogusCard.gd
+TwitchTremblesCard.gd::GDScript::8778410592491298113::1796080811::0::1::::<>TextureRect<><>0<>0<><>::
+TwitchTremblesCard.tscn::PackedScene::3858189790500673342::1796080812::0::1::::<><><>0<>0<><>::uid://di6wbhxok6ypg::::res://Assets/CardTextures/TwitchTrembles_Front.png<>uid://dxcle00jpgoaj::::res://Cards/TwitchTremblesCard.gd
+::res://Goblins/::1796082434
+ArmorPeon.tscn::PackedScene::5066502400794157552::1796081975::0::1::::<><><>0<>0<><>::uid://dmlrkw27xag88::::res://Goblins/armor_peon.gd<>uid://sqcsmvqu163w::::res://Untitled_Artwork 42.png<>uid://c6gc3w2vxnv3o::::res://Untitled_Artwork 49.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://cdcweijrugpia::::res://Assets/FieldTextures/Untitled_Artwork 46.png<>uid://dbx12s7wug6jd::::res://Untitled_Artwork 50.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3<>uid://covd2rrbiqrwa::::res://Assets/Audio/SFX/Clang.mp3
+armor_peon.gd::GDScript::8025287575554527947::1796081975::0::1::::<>AnimatableBody2D<><>0<>0<><>::
 BoomPeon.tscn::PackedScene::3888761879074897816::1796017278::0::1::::<><><>0<>0<><>::uid://b0qlrmj2uwdjq::::res://Goblins/boom_peon.gd<>uid://b55xr6qvwqghc::::res://Untitled_Artwork 46 copy.png<>uid://pofjw6aakcbx::::res://Untitled_Artwork 46 copy2.png<>uid://c05f7qne4ywjr::::res://Untitled_Artwork 47 copy.png<>uid://dlutga63tayc8::::res://Untitled_Artwork 46.png<>uid://cann7poshe3se::::res://Untitled_Artwork 42 copy.png<>uid://ca86osteiu2u6::::res://Untitled_Artwork 47.png<>uid://bgk68dpieysav::::res://Assets/Audio/SFX/boom.mp3
 boom_peon.gd::GDScript::4174870709563474526::1796016731::0::1::::<>AnimatableBody2D<><>0<>0<><>::
-peon.gd::GDScript::7088477428344771932::1796017278::0::1::::<>AnimatableBody2D<><>0<>0<><>::
-peon.tscn::PackedScene::8279004912878759787::1796017310::0::1::::<><><>0<>0<><>::uid://c78ygm4v0qwau::::res://Goblins/peon.gd<>uid://cger0aafyu05i::::res://Assets/GoblinTextures/Peon_Walk1.png<>uid://cx37na05qwmb8::::res://Assets/GoblinTextures/Peon_Walk2.png<>uid://5254uxphjvgx::::res://Untitled_Artwork 46 copy 3.png<>uid://bvga1fvorf35g::::res://Untitled_Artwork 42 copy 3.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3
+peon.gd::GDScript::7088477428344771932::1796082432::0::1::::<>AnimatableBody2D<><>0<>0<><>::
+peon.tscn::PackedScene::8279004912878759787::1796081975::0::1::::<><><>0<>0<><>::uid://c78ygm4v0qwau::::res://Goblins/peon.gd<>uid://cger0aafyu05i::::res://Assets/GoblinTextures/Peon_Walk1.png<>uid://cx37na05qwmb8::::res://Assets/GoblinTextures/Peon_Walk2.png<>uid://5254uxphjvgx::::res://Untitled_Artwork 46 copy 3.png<>uid://bvga1fvorf35g::::res://Untitled_Artwork 42 copy 3.png<>uid://n23hoo6u7lj1::::res://Untitled_Artwork 46 copy 2.png<>uid://bprh8ytch78pg::::res://Assets/Audio/SFX/ignite.mp3
 ::res://PowerUps/::1796002851
 multi_ball.gd::GDScript::122530323763921810::1796002848::0::1::::<>Area2D<><>0<>0<><>::
 multi_ball.tscn::PackedScene::7804785724965160783::1796000325::0::1::::<><><>0<>0<><>::uid://b0mb6l4ywwbi::::res://PowerUps/multi_ball.gd<>uid://d2un7i5c0afeb::::res://Assets/PowerUpTextures/MultiBallPickup.png

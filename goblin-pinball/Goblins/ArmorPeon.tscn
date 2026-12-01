@@ -7,6 +7,22 @@
 [ext_resource type="Texture2D" uid="uid://cdcweijrugpia" path="res://Assets/FieldTextures/Untitled_Artwork 46.png" id="3_pu0ya"]
 [ext_resource type="Texture2D" uid="uid://dbx12s7wug6jd" path="res://Untitled_Artwork 50.png" id="4_yjkfc"]
 [ext_resource type="AudioStream" uid="uid://bprh8ytch78pg" path="res://Assets/Audio/SFX/ignite.mp3" id="7_ec2b0"]
+[ext_resource type="AudioStream" uid="uid://covd2rrbiqrwa" path="res://Assets/Audio/SFX/Clang.mp3" id="8_f6qtd"]
+[ext_resource type="AudioStream" uid="uid://c3we75pg3k84f" path="res://Assets/Audio/SFX/yelps/yelp1.mp3" id="9_yi26o"]
+[ext_resource type="AudioStream" uid="uid://da045x7sit14n" path="res://Assets/Audio/SFX/yelps/yelp2.mp3" id="10_hwn2v"]
+[ext_resource type="AudioStream" uid="uid://drnnaa8bqof3k" path="res://Assets/Audio/SFX/yelps/yelp11.mp3" id="11_r4d07"]
+[ext_resource type="AudioStream" uid="uid://q5yvkjeq7tky" path="res://Assets/Audio/SFX/yelps/yelp12.mp3" id="12_tby3k"]
+[ext_resource type="AudioStream" uid="uid://dr1jedfqp162o" path="res://Assets/Audio/SFX/yelps/yelp13.mp3" id="13_av1g0"]
+[ext_resource type="AudioStream" uid="uid://byael2ci47c76" path="res://Assets/Audio/SFX/yelps/yelp14.mp3" id="14_chlth"]
+[ext_resource type="AudioStream" uid="uid://bm1bdstxsvn4f" path="res://Assets/Audio/SFX/yelps/yelp15.mp3" id="15_tdfis"]
+[ext_resource type="AudioStream" uid="uid://dlysg7bt0nl0i" path="res://Assets/Audio/SFX/yelps/yelp3.mp3" id="16_0ilus"]
+[ext_resource type="AudioStream" uid="uid://ctevqpbv7pfki" path="res://Assets/Audio/SFX/yelps/yelp4.mp3" id="17_auw77"]
+[ext_resource type="AudioStream" uid="uid://cf7i3cbrnthbp" path="res://Assets/Audio/SFX/yelps/yelp5.mp3" id="18_of1sv"]
+[ext_resource type="AudioStream" uid="uid://b1iex514pjc7i" path="res://Assets/Audio/SFX/yelps/yelp6.mp3" id="19_khvmu"]
+[ext_resource type="AudioStream" uid="uid://dsfjndeg71dgf" path="res://Assets/Audio/SFX/yelps/yelp7.mp3" id="20_8te8r"]
+[ext_resource type="AudioStream" uid="uid://cey8ct3cunsno" path="res://Assets/Audio/SFX/yelps/yelp8.mp3" id="21_670eq"]
+[ext_resource type="AudioStream" uid="uid://ulua7e8ufdxy" path="res://Assets/Audio/SFX/yelps/yelp9.mp3" id="22_tt6iv"]
+[ext_resource type="AudioStream" uid="uid://cpjm2e2dd26rx" path="res://Assets/Audio/SFX/yelps/yelp10.mp3" id="23_l4mun"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qtu2u"]
 bounce = 0.5
@@ -51,6 +67,26 @@ height = 169.99998
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ovaq"]
 radius = 24.999998
 height = 179.99998
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_clmao"]
+playback_mode = 1
+random_pitch = 1.122462
+streams_count = 15
+stream_0/stream = ExtResource("9_yi26o")
+stream_1/stream = ExtResource("10_hwn2v")
+stream_2/stream = ExtResource("16_0ilus")
+stream_3/stream = ExtResource("17_auw77")
+stream_4/stream = ExtResource("18_of1sv")
+stream_5/stream = ExtResource("19_khvmu")
+stream_6/stream = ExtResource("20_8te8r")
+stream_7/stream = ExtResource("21_670eq")
+stream_8/stream = ExtResource("22_tt6iv")
+stream_9/stream = ExtResource("23_l4mun")
+stream_10/stream = ExtResource("11_r4d07")
+stream_11/stream = ExtResource("12_tby3k")
+stream_12/stream = ExtResource("13_av1g0")
+stream_13/stream = ExtResource("14_chlth")
+stream_14/stream = ExtResource("15_tdfis")
 
 [node name="ArmorPeon" type="AnimatableBody2D" unique_id=136263441 groups=["Goblin"]]
 scale = Vector2(0.2, 0.2)
@@ -100,6 +136,13 @@ one_shot = true
 
 [node name="IgniteSFX" type="AudioStreamPlayer2D" parent="." unique_id=627673254]
 stream = ExtResource("7_ec2b0")
+
+[node name="Clang" type="AudioStreamPlayer2D" parent="." unique_id=193823876]
+stream = ExtResource("8_f6qtd")
+volume_db = 2.0
+
+[node name="Yelp" type="AudioStreamPlayer2D" parent="." unique_id=996350406]
+stream = SubResource("AudioStreamRandomizer_clmao")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

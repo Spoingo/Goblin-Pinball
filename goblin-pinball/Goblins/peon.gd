@@ -90,6 +90,8 @@ func wipe():
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body in get_parent().get_parent().pinballs:
+		$Yelp.play()
+		$Squish.play()
 		die()
 
 

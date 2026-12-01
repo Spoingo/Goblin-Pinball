@@ -106,6 +106,7 @@ shape = SubResource("CircleShape2D_rdkos")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1830589146]
 stream = ExtResource("8_m3t0p")
+volume_db = -2.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

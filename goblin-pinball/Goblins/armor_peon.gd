@@ -94,6 +94,8 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body in get_parent().get_parent().pinballs:
 		#body.apply_central_force(-body.linear_velocity * 50)
 		push_dir = (body.global_position-global_position).normalized()
+		$Clang.play()
+		$Yelp.play()
 		die()
 
 

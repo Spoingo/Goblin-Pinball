@@ -5,7 +5,15 @@ var pinballs = []
 
 var blinsball_cards = [
 	#[card, acquired]
-	["Fusion Douglas", "res://Cards/FusionDouglasCard.tscn", false]
+	["Fusion Douglas", "res://Cards/FusionDouglasCard.tscn", false],
+	["Skip Bogus", "res://Cards/SkipBogusCard.tscn", false],
+	["May Power", "res://Cards/MayPowerCard.tscn", false],
+	["Twitch Trembles", "res://Cards/TwitchTremblesCard.tscn", false],
+	["Pillow Fort", "res://Cards/PillowFortCard.tscn", false],
+	["Luck Hamnenman", "res://Cards/LuckHamnenmanCard.tscn", false],
+	["Blip Gnarly", "res://Cards/BlipGnarlyCard.tscn", false],
+	["Boom Batty", "res://Cards/BoomBattyCard.tscn", false],
+	["Alex Oven-Kitchen", "res://Cards/AlexOvenKitchenCard.tscn", false]
 ]
 
 
@@ -100,6 +108,7 @@ var current_card
 
 func _ready() -> void:
 	load_game()
+
 
 func _process(delta: float) -> void:
 	if pinballs.size() != 0:
@@ -334,6 +343,7 @@ func pickup_card():
 			picked_card = load(card[1]).instantiate()
 			$UI/PickUpLabel.text = card[0]+"\ncard acquired"
 			card[2] = true
+			break
 	$UI/CardMenu/ScrollContainer/Cards.add_child(picked_card)
 	$UI/PickUpLabel.visible = true
 	$UI/PickUpLabel/Timer.start()
@@ -387,5 +397,6 @@ func load_game():
 	
 	for card in blinsball_cards:
 		if card[2]:
+			print(card)
 			var picked_card = load(card[1]).instantiate()
 			$UI/CardMenu/ScrollContainer/Cards.add_child(picked_card)

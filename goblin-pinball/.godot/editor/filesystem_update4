@@ -1,2 +1,6 @@
-res://level.tscn
+res://Goblins/peon.tscn
+res://Goblins/armor_peon.gd
+res://Goblins/peon.gd
+res://Goblins/ArmorPeon.tscn
+res://Goblins/BoomPeon.tscn
 res://level.gd

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dlmwcj6e0pa0a"]
+
+[ext_resource type="Texture2D" uid="uid://cwga7j2e8xqqf" path="res://Assets/CardTextures/AlexOvenKitchen_Front.png" id="1_nphi7"]
+[ext_resource type="Script" uid="uid://dhl6fjs0s7t4x" path="res://Cards/AlexOvenKitchenCard.gd" id="2_r38g6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0omla"]
+size = Vector2(175, 245)
+
+[node name="AlexOvenKitchen" type="TextureRect" unique_id=1372660500]
+custom_maximum_size = Vector2(175, 245)
+offset_right = 177.0
+offset_bottom = 312.0
+texture = ExtResource("1_nphi7")
+stretch_mode = 4
+script = ExtResource("2_r38g6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1070761117]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=553946504]
+position = Vector2(87.5, 122.5)
+shape = SubResource("RectangleShape2D_0omla")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

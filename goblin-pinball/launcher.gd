@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 var rest_pull_rate = 150
-var pull_rate = 150
+var pull_rate = 175
 var snap_rate = 1000
 var max_extend = 200
 var rest_ypos = 1080
