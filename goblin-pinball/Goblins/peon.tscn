@@ -171,10 +171,11 @@ stream = ExtResource("7_7hmla")
 
 [node name="Yelp" type="AudioStreamPlayer2D" parent="." unique_id=190618905]
 stream = SubResource("AudioStreamRandomizer_f8bcd")
+volume_db = 4.0
 
 [node name="Squish" type="AudioStreamPlayer2D" parent="." unique_id=279179937]
 stream = SubResource("AudioStreamRandomizer_rdkos")
-volume_db = 4.0
+volume_db = 8.0
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

@@ -143,6 +143,7 @@ volume_db = 2.0
 
 [node name="Yelp" type="AudioStreamPlayer2D" parent="." unique_id=996350406]
 stream = SubResource("AudioStreamRandomizer_clmao")
+volume_db = 4.0
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

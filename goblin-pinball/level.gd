@@ -128,6 +128,13 @@ func _process(delta: float) -> void:
 		wave += 1
 		spawn_wave()
 	
+	#if Input.is_action_just_pressed("esc"):
+		#if game_started:
+			#if $UI/MenuOverlay.visible:
+				#$UI/MenuOverlay.set_deferred("visible",false)
+			#else:
+				#$UI/MenuOverlay.set_deferred("visible",true)
+	
 	if Input.is_action_pressed("Lshift") and Input.is_action_pressed("Rshift") and game_started:
 		if $wipe.is_stopped():
 			$wipe.start(1.0)
@@ -400,3 +407,7 @@ func load_game():
 			print(card)
 			var picked_card = load(card[1]).instantiate()
 			$UI/CardMenu/ScrollContainer/Cards.add_child(picked_card)
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()
