@@ -37,11 +37,11 @@ func _physics_process(delta: float) -> void:
 		if !dead:
 			global_position += (speed*2)*dir*delta
 	elif !stopped and !dead:
-		if global_position.x+410 >= get_window().size.x or global_position.x-50 <= 0:
+		if global_position.x+410 >= get_viewport_rect().size.x or global_position.x-50 <= 0:
 			if !x_dir_flip:
 				x_dir_flip = true
 				dir.x *= -1
-		if global_position.y+400 >= get_window().size.y or global_position.y <= 100:
+		if global_position.y+400 >= get_viewport_rect().size.y or global_position.y <= 100:
 			if !y_dir_flip:
 				y_dir_flip = true
 				dir.y *= -1

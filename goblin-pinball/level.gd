@@ -5,7 +5,7 @@ var pinballs = []
 
 var blinsball_cards = [
 	#[card, acquired]
-	["Fusion Douglas", "res://Cards/FusionDouglasCard.tscn", false],
+	["Fusion Douglas", "res://Cards/FusionDouglasCard.tscn", true],
 	["Skip Bogus", "res://Cards/SkipBogusCard.tscn", false],
 	["May Power", "res://Cards/MayPowerCard.tscn", false],
 	["Twitch Trembles", "res://Cards/TwitchTremblesCard.tscn", false],
@@ -248,7 +248,7 @@ func _on_riser_timer_timeout() -> void:
 
 
 func wipe_screen(delta):
-	if wipe_point <= get_window().size.x:
+	if wipe_point <= get_viewport_rect().size.x:
 		wipe_point += 200*delta
 		$Wiper.position.x = wipe_point
 		for enemy in $Enemies.get_children():
@@ -411,3 +411,19 @@ func load_game():
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_touch_screen_button_pressed() -> void:
+	Input.action_press("Lshift")
+
+
+func _on_touch_screen_button_released() -> void:
+	Input.action_release("Lshift")
+
+
+func _on_touch_screen_button_2_pressed() -> void:
+	Input.action_press("Rshift")
+
+
+func _on_touch_screen_button_2_released() -> void:
+	Input.action_release("Rshift")

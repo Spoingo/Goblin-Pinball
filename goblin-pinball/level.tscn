@@ -65,6 +65,9 @@ radius = 55.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(109.833534, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b86h4"]
+size = Vector2(720, 1080)
+
 [node name="Level" type="Node2D" unique_id=1410075348]
 script = ExtResource("1_1ainy")
 
@@ -419,6 +422,7 @@ theme_override_font_sizes/font_size = 72
 text = "cards"
 
 [node name="ExitButton" type="Button" parent="UI/MenuOverlay" unique_id=1212341482]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 72
@@ -464,6 +468,7 @@ theme_override_font_sizes/font_size = 72
 text = "cards"
 
 [node name="ExitButton" type="Button" parent="UI/GameOverMenu" unique_id=1398061606]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 72
@@ -639,6 +644,14 @@ autoplay = true
 stream = ExtResource("15_5pxul")
 volume_db = -2.0
 
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1925558421]
+position = Vector2(360, 540)
+shape = SubResource("RectangleShape2D_b86h4")
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="." unique_id=1376258823]
+position = Vector2(1080, 540)
+shape = SubResource("RectangleShape2D_b86h4")
+
 [connection signal="body_entered" from="LBumper" to="." method="_on_Lbumper_body_entered"]
 [connection signal="body_entered" from="RBumper" to="." method="_on_Rbumper_body_entered"]
 [connection signal="timeout" from="LaunchBlock/Timer" to="." method="_on_timer_timeout"]
@@ -656,3 +669,7 @@ volume_db = -2.0
 [connection signal="pressed" from="UI/CardOverlay/HBoxContainer/BackButton" to="." method="_on_CardOverlay_back_button_pressed"]
 [connection signal="pressed" from="UI/CardOverlay/HBoxContainer/FlipButton" to="." method="_on_CardOverlay_flip_button_pressed"]
 [connection signal="timeout" from="UI/PickUpLabel/Timer" to="." method="_on_PickupLabel_timer_timeout"]
+[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
+[connection signal="released" from="TouchScreenButton" to="." method="_on_touch_screen_button_released"]
+[connection signal="pressed" from="TouchScreenButton2" to="." method="_on_touch_screen_button_2_pressed"]
+[connection signal="released" from="TouchScreenButton2" to="." method="_on_touch_screen_button_2_released"]
