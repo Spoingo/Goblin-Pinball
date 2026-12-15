@@ -33,6 +33,8 @@ var balls_left = 2
 
 var GameOver = false
 
+var bumper_strength = 1500.0
+
 
 @onready var peon = preload("res://Goblins/peon.tscn")
 @onready var armor_peon = preload("res://Goblins/ArmorPeon.tscn")
@@ -144,8 +146,8 @@ func _process(delta: float) -> void:
 		wipe_screen(delta)
 
 func _on_timer_timeout() -> void:
-	$LaunchBlock.position.y = 750
-	$LaunchBlock2.position.y = 750
+	$LaunchBlock.position.y = 1110
+	$LaunchBlock2.position.y = 1110
 	$LaunchBlock.rotation_degrees = 78
 	$LaunchBlock2.rotation_degrees = -258
 
@@ -153,9 +155,9 @@ func _on_timer_timeout() -> void:
 func _on_launch_detect_body_entered(body: Node2D) -> void:
 	if body in pinballs:
 		ball_in_launcher = false
-		$LaunchBlock.position.y = 658
+		$LaunchBlock.position.y = 1018
 		$LaunchBlock.rotation_degrees = -46
-		$LaunchBlock2.position.y = 658
+		$LaunchBlock2.position.y = 1018
 		$LaunchBlock2.rotation_degrees = -134
 		$LaunchBlock3.rotation_degrees = -48
 		#$CenterRiser.position.y = 1047
@@ -167,13 +169,16 @@ func _on_launch_detect_body_entered(body: Node2D) -> void:
 func _on_Lbumper_body_entered(body: Node2D) -> void:
 	if body in pinballs:
 		
-		var bounce_strength = 1500.0
 		var push_dir = Vector2(0, 1).rotated($LBumper/CollisionShape2D.global_rotation).normalized()
 		var incoming_velocity_component: float = body.linear_velocity.dot(push_dir)
 		
 		if incoming_velocity_component < 0:
 			body.linear_velocity -= push_dir * incoming_velocity_component
-		body.apply_central_impulse(push_dir * bounce_strength)
+		
+		#var upward_bias = 0.5
+		#push_dir = (push_dir + Vector2.UP * upward_bias).normalized()
+		
+		body.apply_central_impulse(push_dir * bumper_strength)
 		
 		$LBumper/AudioStreamPlayer2D.play()
 		
@@ -190,13 +195,16 @@ func _on_Lbumper_body_entered(body: Node2D) -> void:
 func _on_Rbumper_body_entered(body: Node2D) -> void:
 	if body in pinballs:
 		
-		var bounce_strength = 1500.0
 		var push_dir = Vector2(0, 1).rotated($RBumper/CollisionShape2D.global_rotation).normalized()
 		var incoming_velocity_component: float = body.linear_velocity.dot(push_dir)
 		
 		if incoming_velocity_component < 0:
 			body.linear_velocity -= push_dir * incoming_velocity_component
-		body.apply_central_impulse(push_dir * bounce_strength)
+		
+		#var upward_bias = 0.5
+		#push_dir = (push_dir + Vector2.UP * upward_bias).normalized()
+		
+		body.apply_central_impulse(push_dir * bumper_strength)
 		
 		$RBumper/AudioStreamPlayer2D.play()
 		
@@ -228,7 +236,7 @@ func new_ball():
 				ball.visible = false
 				break
 		var ball = load("res://pinball.tscn").instantiate()
-		ball.global_position = Vector2(1035,990)
+		ball.global_position = Vector2(1035,1354)
 		ball_in_launcher = true
 		add_child(ball)
 		balls_left -= 1

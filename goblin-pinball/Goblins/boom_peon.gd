@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if spawning:
 		dir = global_position.direction_to(spawn_position)
-		if round(global_position) == spawn_position:
+		if round(position) == spawn_position:
 			spawning = false
 			_on_move_timer_timeout()
 		if !dead:
@@ -67,17 +67,17 @@ func die():
 	var random1 = randi_range(1,50)
 	if random1 == 1:
 		var card_drop = load("res://card_pickup.tscn").instantiate()
-		card_drop.position = global_position
+		card_drop.position = position
 		get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",card_drop)
 	elif random1 <= 5:
 		var random2 = randi_range(1,2)
 		if random2 == 1:
 			var powerup = load("res://PowerUps/multi_ball.tscn").instantiate()
-			powerup.position = global_position
+			powerup.position = position
 			get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",powerup)
 		else:
 			var powerup = load("res://PowerUps/one_up.tscn").instantiate()
-			powerup.position = global_position
+			powerup.position = position
 			get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",powerup)
 
 func wipe():
@@ -89,7 +89,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body in get_parent().get_parent().pinballs:
 		$AudioStreamPlayer2D.play()
 		var boom_strength = 2500.0
-		var push_dir = (body.global_position-global_position).normalized()
+		var push_dir = (body.position-position).normalized()
 		#if stopped:
 		body.apply_central_impulse(push_dir*boom_strength)
 		#else:

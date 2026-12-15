@@ -18,8 +18,9 @@ config/icon="uid://dlobnk6ps181o"
 [display]
 
 window/size/viewport_width=1440
-window/size/viewport_height=1080
+window/size/viewport_height=1440
 window/stretch/mode="canvas_items"
+window/handheld/orientation=6
 
 [input]
 
@@ -48,7 +49,7 @@ pointing/emulate_touch_from_mouse=true
 
 common/physics_ticks_per_second=120
 3d/physics_engine="Jolt Physics"
-2d/default_gravity=2975.0
+2d/default_gravity=2950.0
 
 [rendering]
 

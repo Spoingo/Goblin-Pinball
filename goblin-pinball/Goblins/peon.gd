@@ -70,17 +70,17 @@ func die():
 	print(random1)
 	if random1 == 1:
 		var card_drop = load("res://card_pickup.tscn").instantiate()
-		card_drop.position = global_position
+		card_drop.position = position
 		get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",card_drop)
 	elif random1 <= 5:
 		var random2 = randi_range(1,2)
 		if random2 == 1:
 			var powerup = load("res://PowerUps/multi_ball.tscn").instantiate()
-			powerup.position = global_position
+			powerup.position = position
 			get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",powerup)
 		else:
 			var powerup = load("res://PowerUps/one_up.tscn").instantiate()
-			powerup.position = global_position
+			powerup.position = position
 			get_parent().get_parent().find_child("PowerUps").call_deferred("add_child",powerup)
 
 func wipe():
