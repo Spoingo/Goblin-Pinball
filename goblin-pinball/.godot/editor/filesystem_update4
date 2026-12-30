@@ -1,3 +1,6 @@
 res://level.tscn
-res://launcher.gd
 res://level.gd
+res://Goblins/Runt.gd
+res://Goblins/Runt.tscn
+res://Goblins/ArmorPeon.tscn
+res://Goblins/peon.tscn

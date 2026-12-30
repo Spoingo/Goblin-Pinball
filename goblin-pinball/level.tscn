@@ -10,11 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://ci4870rdbv1w2" path="res://Pinball.png" id="8_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://duq7autw1iu2j" path="res://IMG_0069.png" id="8_km5ld"]
 [ext_resource type="Texture2D" uid="uid://s3glmuwukxho" path="res://Untitled_Artwork 46 copy 4.png" id="9_i2t4f"]
-[ext_resource type="Texture2D" uid="uid://dn6djibnwr08f" path="res://GameOver_card.png" id="10_2orkt"]
 [ext_resource type="Texture2D" uid="uid://b8uwx5esqh475" path="res://Pinball_icon.png" id="10_8cye3"]
+[ext_resource type="Texture2D" uid="uid://dxh3u2ey5ylck" path="res://PlaySign.png" id="11_ait7k"]
+[ext_resource type="Texture2D" uid="uid://c2d0t8d03khkl" path="res://SettingsSign.png" id="12_42xju"]
 [ext_resource type="Texture2D" uid="uid://bfbpihvi30hw4" path="res://Assets/CardTextures/FusionDouglasFront.png" id="12_aicyk"]
+[ext_resource type="Texture2D" uid="uid://nh1m0e3fukhf" path="res://CardSign.png" id="13_v7sqt"]
+[ext_resource type="Texture2D" uid="uid://cdovtphag86nd" path="res://ExitSign.png" id="14_ilwjd"]
 [ext_resource type="AudioStream" uid="uid://62w7t1dmemvr" path="res://Assets/Audio/Music/The Path of the Goblin King.mp3" id="14_v5j5c"]
 [ext_resource type="AudioStream" uid="uid://b0oyq8iu8smo7" path="res://Assets/Audio/Music/The Path of the Goblin King v2.mp3" id="15_5pxul"]
+[ext_resource type="Texture2D" uid="uid://cllugfq7nr4g5" path="res://PointerHand.png" id="18_42xju"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vdxpe"]
 friction = 0.15
@@ -394,90 +398,61 @@ anchor_left = 0.37
 anchor_top = 0.35
 anchor_right = 0.37
 anchor_bottom = 0.35
-offset_left = -269.0
-offset_top = -203.0
-offset_right = 269.0
-offset_bottom = 541.0
+offset_left = -472.5
+offset_top = -469.0
+offset_right = 472.5
+offset_bottom = 729.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 65
 
 [node name="TextureRect" type="TextureRect" parent="UI/MenuOverlay" unique_id=326603559]
+custom_minimum_size = Vector2(800, 500)
 layout_mode = 2
 texture = ExtResource("9_i2t4f")
+stretch_mode = 5
 
-[node name="PlayButton" type="Button" parent="UI/MenuOverlay" unique_id=1652679132]
+[node name="MenuOverlay2" type="VBoxContainer" parent="UI/MenuOverlay" unique_id=1698571549]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="PlayButton" type="TextureButton" parent="UI/MenuOverlay/MenuOverlay2" unique_id=1590325187]
+custom_maximum_size = Vector2(400, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "play
-"
+texture_normal = ExtResource("11_ait7k")
+texture_pressed = ExtResource("11_ait7k")
+texture_hover = ExtResource("11_ait7k")
+stretch_mode = 5
 
-[node name="SettingsButton" type="Button" parent="UI/MenuOverlay" unique_id=80600445]
+[node name="SettingsButton" type="TextureButton" parent="UI/MenuOverlay/MenuOverlay2" unique_id=1023146156]
 visible = false
+custom_maximum_size = Vector2(400, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "settings"
+texture_normal = ExtResource("12_42xju")
+texture_pressed = ExtResource("12_42xju")
+texture_hover = ExtResource("12_42xju")
+stretch_mode = 5
 
-[node name="CardsButton" type="Button" parent="UI/MenuOverlay" unique_id=1783345375]
+[node name="CardsButton" type="TextureButton" parent="UI/MenuOverlay/MenuOverlay2" unique_id=2065474734]
+custom_maximum_size = Vector2(400, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "cards"
+texture_normal = ExtResource("13_v7sqt")
+texture_pressed = ExtResource("13_v7sqt")
+texture_hover = ExtResource("13_v7sqt")
+stretch_mode = 5
 
-[node name="ExitButton" type="Button" parent="UI/MenuOverlay" unique_id=1212341482]
+[node name="ExitButton" type="TextureButton" parent="UI/MenuOverlay/MenuOverlay2" unique_id=537795526]
 visible = false
+custom_maximum_size = Vector2(400, 150)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "quit"
-
-[node name="GameOverMenu" type="VBoxContainer" parent="UI" unique_id=2108412158]
-visible = false
-anchors_preset = -1
-anchor_left = 0.37
-anchor_top = 0.35
-anchor_right = 0.37
-anchor_bottom = 0.35
-offset_left = -269.0
-offset_top = -290.0
-offset_right = 269.0
-offset_bottom = 454.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
-
-[node name="TextureRect" type="TextureRect" parent="UI/GameOverMenu" unique_id=645484108]
-layout_mode = 2
-texture = ExtResource("10_2orkt")
-
-[node name="PlayAgainButton" type="Button" parent="UI/GameOverMenu" unique_id=1950537447]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "play again
-"
-
-[node name="SettingsButton" type="Button" parent="UI/GameOverMenu" unique_id=410370244]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "settings"
-
-[node name="CardsButton" type="Button" parent="UI/GameOverMenu" unique_id=1567821544]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "cards"
-
-[node name="ExitButton" type="Button" parent="UI/GameOverMenu" unique_id=1398061606]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 72
-text = "quit"
+texture_normal = ExtResource("14_ilwjd")
+texture_pressed = ExtResource("14_ilwjd")
+texture_hover = ExtResource("14_ilwjd")
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1860071076]
 custom_minimum_size = Vector2(400, 0)
@@ -501,6 +476,12 @@ theme_override_constants/h_separation = -100
 theme_override_constants/v_separation = -50
 
 [node name="BoomGoblinCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=1634132632]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = -100
+theme_override_constants/v_separation = -50
+
+[node name="RuntCorpses" type="HFlowContainer" parent="UI/VBoxContainer" unique_id=954860545]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = -100
@@ -641,6 +622,17 @@ horizontal_alignment = 1
 wait_time = 5.0
 one_shot = true
 
+[node name="PointerHand" type="TextureRect" parent="UI" unique_id=514945040]
+visible = false
+custom_maximum_size = Vector2(150, 100)
+offset_left = 212.0
+offset_top = 645.99994
+offset_right = 362.0
+offset_bottom = 745.99994
+rotation = -0.20638636
+texture = ExtResource("18_42xju")
+stretch_mode = 4
+
 [node name="MenuMusic" type="AudioStreamPlayer2D" parent="." unique_id=52199268]
 position = Vector2(0, 360)
 stream = ExtResource("14_v5j5c")
@@ -666,12 +658,9 @@ shape = SubResource("RectangleShape2D_b86h4")
 [connection signal="timeout" from="FlickBlock/FlickBlockTimer" to="." method="_on_flick_block_timer_timeout"]
 [connection signal="timeout" from="CenterRiser/RiserTimer" to="." method="_on_riser_timer_timeout"]
 [connection signal="timeout" from="wipe" to="." method="_on_wipe_timeout"]
-[connection signal="pressed" from="UI/MenuOverlay/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="UI/MenuOverlay/CardsButton" to="." method="_on_cards_button_pressed"]
-[connection signal="pressed" from="UI/MenuOverlay/ExitButton" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="UI/GameOverMenu/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
-[connection signal="pressed" from="UI/GameOverMenu/CardsButton" to="." method="_on_cards_button_pressed"]
-[connection signal="pressed" from="UI/GameOverMenu/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="UI/MenuOverlay/MenuOverlay2/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/MenuOverlay/MenuOverlay2/CardsButton" to="." method="_on_cards_button_pressed"]
+[connection signal="pressed" from="UI/MenuOverlay/MenuOverlay2/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="UI/CardBackButton" to="." method="_on_card_back_button_pressed"]
 [connection signal="pressed" from="UI/CardOverlay/HBoxContainer/BackButton" to="." method="_on_CardOverlay_back_button_pressed"]
 [connection signal="pressed" from="UI/CardOverlay/HBoxContainer/FlipButton" to="." method="_on_CardOverlay_flip_button_pressed"]

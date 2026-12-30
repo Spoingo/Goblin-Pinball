@@ -39,11 +39,14 @@ var bumper_strength = 1500.0
 @onready var peon = preload("res://Goblins/peon.tscn")
 @onready var armor_peon = preload("res://Goblins/ArmorPeon.tscn")
 @onready var boom_peon = preload("res://Goblins/BoomPeon.tscn")
+@onready var runt = preload("res://Goblins/Runt.tscn")
 
 
 @onready var dead_peon_sprite = preload("res://Untitled_Artwork 47 copy 2.png")
 @onready var dead_armor_sprite = preload("res://Untitled_Artwork 48.png")
 @onready var dead_boom_sprite = preload("res://Untitled_Artwork 46 copy 6.png")
+
+@onready var dead_runt_sprite = preload("res://Untitled_Artwork 46 copy 6.png")
 
 
 @onready var waves = [
@@ -246,7 +249,11 @@ func new_ball():
 func game_over():
 	$GameMusic.stop()
 	$MenuMusic.play()
-	$UI/GameOverMenu.visible = true
+	var game_over_card = load("res://GameOver_card.png")
+	$UI/MenuOverlay/TextureRect.texture = game_over_card
+	$UI/MenuOverlay.visible = true
+#	$UI/PointerHand.visible = true
+	#$UI/PointerHand.position.y = 646
 	game_started = false
 	GameOver = true
 	save_game()
@@ -300,6 +307,9 @@ func dead_goblin(gob_type):
 	if gob_type == "BoomPeon":
 		gob_sprite.texture = dead_boom_sprite
 		$UI/VBoxContainer/BoomGoblinCorpses.add_child(gob_sprite)
+	if gob_type == "Runt":
+		gob_sprite.texture = dead_runt_sprite
+		$UI/VBoxContainer/RuntCorpses.add_child(gob_sprite)
 
 func card_overlay(front,back):
 	current_card = [load(front),load(back)]
@@ -309,46 +319,37 @@ func card_overlay(front,back):
 	#$UI/CardMenu.visible = false
 
 func _on_wipe_timeout() -> void:
-	wipe_point = 0
-	wiping_screen = true
+	if !wiping_screen:
+		wipe_point = 0
+		wiping_screen = true
 
 
 func _on_play_button_pressed() -> void:
 	if GameOver:
-		_on_play_again_button_pressed()
-	else:
-		$UI/MenuOverlay.visible = false
-		game_started = true
-	
-		$MenuMusic.stop()
-		$GameMusic.play()
-	#spawn_wave()
-
-
-func _on_play_again_button_pressed() -> void:
-	$UI/GameOverMenu.visible = false
+		for enemy in $Enemies.get_children():
+			enemy.queue_free()
+		for powerup in $PowerUps.get_children():
+			powerup.queue_free()
+		for sprite in $UI/VBoxContainer/ArmorGoblinCorpses.get_children():
+			sprite.queue_free()
+		for sprite in $UI/VBoxContainer/BoomGoblinCorpses.get_children():
+			sprite.queue_free()
+		for sprite in $UI/VBoxContainer/GoblinCorpses.get_children():
+			sprite.queue_free()
+		wave = 0
+		enemy_count = 0
+		var new_balls = 3
+		for ball in new_balls:
+			add_ball()
+		new_ball()
 	$UI/MenuOverlay.visible = false
-	for enemy in $Enemies.get_children():
-		enemy.queue_free()
-	for powerup in $PowerUps.get_children():
-		powerup.queue_free()
-	for sprite in $UI/VBoxContainer/ArmorGoblinCorpses.get_children():
-		sprite.queue_free()
-	for sprite in $UI/VBoxContainer/BoomGoblinCorpses.get_children():
-		sprite.queue_free()
-	for sprite in $UI/VBoxContainer/GoblinCorpses.get_children():
-		sprite.queue_free()
-	wave = 0
-	enemy_count = 0
-	var new_balls = 3
-	for ball in new_balls:
-		add_ball()
-	new_ball()
+	#$UI/PointerHand.visible = false
 	game_started = true
 	GameOver = false
 	$MenuMusic.stop()
 	$GameMusic.play()
 	#spawn_wave()
+
 
 func pickup_card():
 	var picked_card
@@ -364,7 +365,6 @@ func pickup_card():
 	$UI/PickUpLabel/Timer.start()
 
 func _on_cards_button_pressed() -> void:
-	$UI/GameOverMenu.visible = false
 	$UI/MenuOverlay.visible = false
 	$UI/CardMenu.visible = true
 	$UI/CardBackButton.visible = true
